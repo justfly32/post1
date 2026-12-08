@@ -424,6 +424,300 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>재생목록 이동</strong> — Story Maker에 남아 있던 롱폼 3편(ep01~03)·쇼츠 3편을 Momo 재생목록에 추가. 삭제는 하지 않음(BJ 지시: 유튜브 삭제는 페널티).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>채널 오배정 사고</strong> — 업로드 스크립트가 `.env` 기본 토큰(Story Maker)을 써서 롱폼이 Story Maker에 `auBz5aVLH2g`로 먼저 올라감. 스크립트에 `YOUTUBE_CHANNEL=momo` 강제 한 줄 추가로 재발 방지. 사본은 삭제 대신 **private + publishAt 2027**로 밀어 비공개 유지.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>비공개 재업로드 3편</strong> — ep04 Warm Gift `80GS7HDA318` · ep05 Frozen Pond `gf525UzgeU8` · ep97 Cozy Fish Buns `KJSEllhXaxk`. 나머지 5편은 일일 업로드 한도로 17:10 크론에 이관.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>예약 시간대 전면 재조정 (미국 기준)</strong> — KST 06~13시 = ET 16~23시 / PT 13~20시.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>언어 메타데이터 수정</strong> — API 업로드 7편의 `defaultLanguage`가 **비어 있었음**(null) → 전부 `en`으로 설정. 채널 기본 언어·제목·태그는 이미 영어였고 이 필드만 비어 언어 신호가 약했음.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>썸네일 계속 `429 too many thumbnails recently`. 4편 미등록 상태로 이관.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>모션 결핍 원인 규명</strong> — BJ "영상 움직임이 너무 적어". `prompts.json` 22컷 전수 확인 결과 **22/22컷이 "Static shot"**. Veo 문제가 아니라 프롬프트 문제.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>모션 규칙 6개 신설</strong> — ①컷마다 카메라 무브 필수(push-in/dolly/orbit/track/whip pan, static 금지·같은 무브 연속 금지) ②시작·끝 앵커에서 몸 이동 화면 폭 30% 이상 ③8초에 2비트(사건→반응) ④squash&stretch·stop-motion jitter ⑤완성 클립 5~7초로 잘라 리듬 ⑥움직임에 소리 붙이기.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>컷시트 20컷 · 133.7초 설계 → 최종 116.00초 · 1280×720 24fps.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>캐릭터 얼굴 잠금 게이트 v3.2</strong> — 금지어만으로는 얼굴이 안 잡힘. `HUGE glossy black bead eyes` · `PINK blush cheeks` · `RED knitted scarf`를 **필수 문구로 승격**해 20컷 프롬프트에 FACE LOCK 삽입.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>시리즈별 프롬프트 게이트 도입 (BJ 지시 14:58)</strong> — 전역 `docs/프롬프트_게이트_규칙.json` + 시리즈 `series/<슬러그>/prompt_profile.json`, `"inherit"` 상속 지원. **프로파일 없으면 생성 자체 차단**(`no_series_profile`). `--audit`로 정본 2·초안 12·없음 3 확인, 회귀 테스트 11건 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>컷14 합본</strong> — 새 버전 0~3초 + 옛 버전 3~6초, 이음새(자세·조명 점프) 때문에 **차콜 0.16초 암전** 버전으로 확정.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>컷19 엔딩</strong> — 하늘에 별빛으로 만든 어미 고양이·어미 토끼 형체 + 작은 별이 그 사이로. 컷20은 기존 포옹 클립 유지.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>마감 116.00초 · −14.1 LUFS / TP −1.5 dBTP / LRA 5.4 · 마스터 36.0MB / 경량 14.3MB.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>BGM 유료 생성 (BJ 승인) Lyria 4구간 $0.32</strong> — 도입 경쾌 / 소동 코믹 / 별 신비 / 결말 따뜻. 구간 볼륨 엔벨로프 + 여백(96~100s −4.5dB). **효과음 30발** 컷 비트 1:1.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>업로드 성공</strong> — `OsS9nxyI2d0` · 「Momo & Bunny Go Ice Fishing — and Catch a Star Instead of a Fish」 · **12-10(목) 06:00 KST 예약** · 태그 19 · 설명 505자 · 재생목록 `PLLPgfmA1xAFI` · 썸네일 C안(엄마 별). 채널 일일 한도로 4회 실패 후 5번째 시도에 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>틱톡 세로본 1080×1920(중앙 원본 + 상하 블러) 29.5MB + 이전 롱폼 6편 저용량본 채팅 전송.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>대상 「230220 별지 대차내역(투투).xlsx」 P열 사고차량번호 · 7개 보험사(메리츠·AXA·렌터카공제·한화·KB·하나·롯데) · 4,561대.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>결과 조회 성공 3,891대(85.3%) · 사고이력 제공 불가 751대(14.7%) · 캡처 3,821장 · 엑셀 반영 3,868행(미반영 756).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>엑셀 추가 열 R 연식 / S 연식_월(`202610` 형식) / T 차명 / U 최초보험일. 원본 보존, 결과는 `230220_별지대차내역_투투_연식_1208_2307.xlsx`.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>비용 실측 522,100P → 139,100P = 383,000P 사용. 성공 3,821건 382,100P + 중복 결제 9건 900P. 조회 불가 751건은 차감 없음.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>집계 오류 정정</strong> — 포인트 내역은 결제 1건이 두 줄로 표시되고 페이지 경계가 겹쳐 4,126건으로 셌음. 실제 3,830건. BJ 지적("305건 왜 재조회했지")으로 건별 재확인.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>무료 재조회 확인</strong> — 카히스토리 `/search/research/research.car`는 **24시간 내 재조회 시 포인트 0**. 실측 잔액 불변 확인.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>재발 방지 `_charged_today.json` 결제 장부 추가</strong> — 결제 전 장부 대조로 이중 결제 차단, 프로세스가 끊겨도 기록 유지. 무료 재조회 경로 실동작 검증.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>증거 zip 835MB(796MiB)</strong> — 이미지를 폭 680px로 축소해 판독 가능하게, 원본 HTML 동봉. 드라이브 업로드 완료. `_zip_stage`(images 3,821 + html 7,642)는 **외장하드 `/Volumes/My Passport/car-year-lookup_임시/`** 로 이동 완료.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>보고서 `docs/완료보고_카히스토리_연식조회_20261208.md`</strong> — 위 정정 수치로 갱신.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>BJ 상황: 원당동 1000-15 · 276㎡ · 4층 · 1층 상가 + 2·3층 주거 + 4층 자가 · 총투자 약 17억 · 주거 목적(노년까지 거주).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>레퍼런스 3편 정리(부티인 2편·김구라 경제연구소)</strong> — 공통 결론: 검단 상승축은 아라역이 아니라 **신검단중앙역(GTX-D 단독)**. 아라역은 상권·인프라 우위, 역세권 수혜는 아님.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>투자 관점 결론</strong> — 실거주 겸 수익이면 할 만하고 순수 투자면 비권장. 표면수익 2.0~2.8%로 아파트 레버리지에 열위, 상가주택은 거래층이 얇아 시세차익 기대 어려움.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>주거 관점 재계산</strong> — A안(검단 아파트 34평 10억 + 사무실 임차 월 250만) 10년 13억 vs B안(상가주택 17억 + 임대수익 3~3.5억) 13.5~14억 → **사실상 비슷**. 돈을 더 쓰는 선택이 아니라 같은 돈으로 다른 구조를 사는 것.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>노년 관점 필수 설계</strong> — ①엘리베이터(비상전원 포함, 월 20~30만 고정비) ②1층 후면에 주거 전환 가능한 단위(방1+욕실1+무단차 샤워, 배관 미리) ③무장애 기본값(문폭 800mm+·복도 1.2m). 의료는 세인트병원 1.1km(응급실 24h·재활·가정의학) 확인. 실질 약점은 **교통**(아라역 도보 13~15분, 버스 부족).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>TikTok은 지역 잠금</strong> — 계정 국가가 가입 시 SIM/IP로 고정되고 배포도 게시 국가 기준. 한국 계정으로 영어 영상 올려도 미국 FYP 노출 불가 → **계정 만들지 말 것**(나중에 못 바꿈). 방법은 미국 SIM+IP 신규 생성 / 파트너 위탁 / 유료 광고뿐.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>조회수 수익은 유튜브만. 인스타는 조회수 수익 없음(선물 500·구독 1만·협찬), Pinterest·인스타는 유입 채널.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>우선순위 유튜브(본진) + Pinterest(검색 기반·지역 편향 약함) + Instagram. Reddit은 mp4 네이티브 업로드가 링크보다 3~5배.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>아이디어 4편 제시</strong> — The Lost Mitten / The Lost Sound / The Warmest Seat / The Frozen Friend.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>00:08 일일 메모리(12-07) → Notion · 05:35 LLM Wiki 신규 178/갱신 65 → 총 15,079 · 06:01 post1 `4ff8f4c`(activities 2,788·cron 50) · 06:01 Wiki backup 변경 0.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>08:03 기술뉴스 · 08:30·16:01 자동매매(bear 1일째·노출 0% · 총자산 4,683,412원 · 체결 0건 · 411060 −14.22%) · 16:08 주식(코스피 5,328.41 +2.00% · 코스닥 729.53 +3.15% · 외국인 −1조, 기타법인 +9,143억).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>AI오전편 실패</strong> — 제작은 완료(소재 `zVQE-gTwKNA` 688,903뷰·배율 38.9x, 9컷, 나레이션 33.30s, 28.5MB, −14.1 LUFS)했으나 **업로드 단계 도달 전 반복 한도 소진**. 12:00 예약 미등록.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>AI오후편 성공</strong> — 「바이오닉 의수」 `YBpS3bA_ymw` 12-08 21:00 예약(배율 36.7x, 1순위 Nescafé 공장은 'Inside Factory AI' 채널이라 폐기).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>프롬프트가 "static"이면 영상이 죽는다</strong> — 움직임 부족은 모델 문제가 아니라 지시 문제. 컷마다 무브를 강제하고 같은 무브 연속을 금지한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>얼굴 고정은 금지어가 아니라 필수 문구로</strong> — "사람 금지"만 넣으면 얼굴이 흔들린다. 정본 특징(눈 크기·분홍 볼·목도리)을 필수 승격해야 잡힌다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>프롬프트 게이트는 시리즈 단위로</strong> — 전역 규칙만 있으면 시리즈가 갑자기 막힌다. 시리즈 프로파일 + 상속 구조로 두고, 프로파일 없으면 생성을 차단한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>세그먼트 캐시가 재생성을 삼킨다</strong> — 같은 컷을 다시 뽑을 때 기존 seg를 `_구버전/`으로 옮기지 않으면 캐시가 재사용돼 "왜 그대로지"가 된다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>이음새는 감추지 말고 전환으로 만든다</strong> — 자세·조명이 다른 두 클립은 그냥 붙이면 티가 난다. 0.16초 차콜 암전이 '전환'으로 읽힌다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>유튜브 업로드 채널은 env로 강제</strong> — `.env` 기본 토큰을 쓰면 다른 채널에 올라간다. `YOUTUBE_CHANNEL=momo` 같은 강제가 없으면 사고가 반복된다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>쿼터와 편수 한도는 다르다</strong> — `exceeded the number of videos they may upload`(HTTP 400)는 쿼터 초과가 아니라 채널 일일 편수 한도. 재시도 말고 날짜를 넘겨야 한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>유튜브 언어 신호는 `defaultLanguage`</strong> — 제목·태그가 영어여도 이 필드가 비면 언어 신호가 약하다. API 업로드 후 반드시 채운다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>결제가 있는 크롤링은 장부가 먼저</strong> — 프로세스가 죽으면 CSV 기록 전에 결제된 차량이 다음 청크에서 재결제된다. 결제 장부 파일 + 무료 재조회 경로가 필수.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-08</h3>
+										<p><strong>집계는 표시 줄 수로 세지 말 것</strong> — 사이트 내역은 1건이 2줄로 보이고 페이지 경계가 겹친다. 잔액 차이(522,100→139,100)로 역산해 검증한다.</p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-cloud-upload-alt"></span>
 										<h3>2026-12-07</h3>
 										<p><strong>채널 `Baby Cat Momo` · `@babycatmomo` · `UC8zzvwimjjw6zGAh0IgxLfw` · 브랜드 계정으로 생성(BJ가 UI에서 생성, API 세팅은 헤르).</strong></p>
@@ -17215,7 +17509,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-01: 28 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-08: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-08: 51 activities"></div>
 
 										</div>
 
@@ -17246,12 +17540,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-02: 23 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-09: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">목</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-10: 26 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-09-17: 10 activities"></div>
 
@@ -17379,22 +17673,22 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">2981</div>
+										<div class="value">3032</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">208</div>
+										<div class="value">209</div>
 										<div class="label">활동 일수</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">5.5</div>
+										<div class="value">5.6</div>
 										<div class="label">일 평균</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">2026-12-03 (43)</div>
+										<div class="value">2026-12-08 (51)</div>
 										<div class="label">최다 활동일</div>
 									</div>
 
@@ -17403,17 +17697,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1587</span></span>
+									<span class="category-tag">기타<span class="count">1620</span></span>
 
-									<span class="category-tag">연구<span class="count">426</span></span>
+									<span class="category-tag">연구<span class="count">428</span></span>
 
-									<span class="category-tag">자동화<span class="count">322</span></span>
+									<span class="category-tag">자동화<span class="count">323</span></span>
 
-									<span class="category-tag">개발<span class="count">159</span></span>
+									<span class="category-tag">운영<span class="count">161</span></span>
 
-									<span class="category-tag">운영<span class="count">153</span></span>
+									<span class="category-tag">개발<span class="count">160</span></span>
 
-									<span class="category-tag">설계<span class="count">132</span></span>
+									<span class="category-tag">설계<span class="count">136</span></span>
 
 									<span class="category-tag">협업<span class="count">9</span></span>
 
@@ -17615,7 +17909,7 @@ section h2 {
 									<section>
 										<span class="icon solid fa-bell"></span>
 										<h3>AI오전편</h3>
-										<p>매일 09:00 KST<br/>Job ID: <code>62c98b208d12</code><br/>상태: <span style="color:green">✅ ok</span></p>
+										<p>매일 09:00 KST<br/>Job ID: <code>62c98b208d12</code><br/>상태: <span style="color:red">❌ error</span></p>
 									</section>
 
 									<section>
@@ -17728,8 +18022,8 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-bell"></span>
-										<h3>momo-reupload-quota-reset</h3>
-										<p>once at 2026-12-08 17:10<br/>Job ID: <code>73720600f7da</code><br/>상태: <span style="color:gray">❓ unknown</span></p>
+										<h3>momo-shorts-move-day2</h3>
+										<p>once at 2026-12-09 17:10<br/>Job ID: <code>856be8b273e5</code><br/>상태: <span style="color:gray">❓ unknown</span></p>
 									</section>
 
 								</div>
@@ -17771,6 +18065,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-08 06:00 KST -->
+	<!-- Last updated: 2026-12-09 06:00 KST -->
 	</body>
 </html>
