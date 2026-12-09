@@ -425,6 +425,294 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>외장 아카이브 발굴</strong> — `ssd_archive`에서 ep02 원본을 찾아 내부로 복사. 작업 자체가 없던 게 아니라 **파일이 외장에만 있었다**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>A단계 무료 정리</strong> — 재생성 없이 컷 정리만으로 암전 **8→0** · 음량 편차 **16.2→5.0 LU** · 클리핑 **6→0**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>화면 채움 `clip.fillFrame` 신설 → `ep02_정리본_v2_화면채움.mp4` (`crop=720:1280:0:0`). 세로 원본이 화면 일부만 채우고 있었다.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>편집 기능 3종 CLI 실측</strong> — 켄번즈 ✅ · 자막 ✅(`burnCaptions` 필수) · **오디오 전환 ❌**(도구 없음, 확인 후 회피).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>v3 켄번즈 적용 → v4 할아버지 플래시(26.85~27.17s)·복도 나비넥타이(cut12 전체) 제거, `trim_end` 도구화 → v5 대사 전체 제거(`audio:false`) → v6 cut14 한 컷만 음소거(`mute_audio_cuts`).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>파생본이 v1~v6까지 쌓였다. 어느 것이 확정인지 파일명에 상태를 붙여 남겨야 한다(현재 v6가 최신, BJ 승인 대기).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>BJ가 대사 없는 구간까지 맞춘 타임코드를 직접 지정: 0:00.6 내레이션 / 0:49.9 소녀 / 1:12.4 연주자 / 1:40.4 내레이션2.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>보이스 후보 9개 F0 실측</strong> — 내레이션 Enceladus 117Hz·Leda 198Hz·Achernar 245Hz, 소녀 Kore 233Hz, 연주자 Achird 123Hz. 추천은 **Leda / Kore / Achird**(1인칭 내면 독백 기준).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>길이 초과 발견</strong> — narr2(1:40.4–1:47.0)가 7.89s로 창 6.6s를 **1.29초 초과**. `atempo 1.20`으로 당기는 대신 **문장별 3회 합성 후 가장 짧은 것 채택**으로 해결.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>앞 무음 제거</strong> — TTS는 시작 전 무음이 0.3초 붙는다. 입모양 맞춤 줄이 지정 시각보다 늦게 시작 → `silenceremove start_threshold=-45dB` 적용, 실측 오차 **−300ms → 0**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>레벨 분리</strong> — 나레이션 −20.4dB vs 원본 음악 −21.3dB로 **목소리가 묻힘**. 음악 **−18dB**, 목표 narr −18.5 / girl −20.0 / player −19.5로 10dB 이상 분리.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>결과 `ep03_TTS_v4.mp4` + 720 전송본. 원본 오디오는 whisper 전사 대사 0건 = 음악뿐임을 확인하고 진행.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>방법 확정</strong> — `24fps 생성 → 한 프레임 걸러 버림 → 12fps 출력`. 길이·속도 유지, **비용만 2배**(모델이 24fps로만 생성하므로 12포즈를 쓰려면 절반을 버린다).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>BJ 지적 3회로 정정: 재생(speed 50%)도, 소스 2배도 틀렸다. C안(24fps 소스를 12fps로 재생)을 실측해 비교한 뒤 폐기.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>도구·게이트</strong> — `fc_assemble_from_plan` cadence(시퀀스 12fps + export 12fps, 검증 24.0s/288프레임/갭 0) · `cadence_lock` 게이트(고정카메라 필수·이동 금지·모션블러 억제 문구 필수) · NEG 문장 오탐 수정 · 테스트 **16케이스** 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>기획 스펙(표준과정 7-g)</strong> — 5컷×6초 · 컷당 동작 1~2개 + hold 0.5~2초 · 전 컷 locked-off · 프롬프트 4단 구조.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>ep104 중단</strong> — 컷1 키프레임($0.04 재파생)의 당근 소유자가 버니로 나와 컷2·3(모모가 미는 장면)과 불일치. BJ "이건 보류하자" → **영상 0컷, 추가 과금 없이 정지**. STATE·HISTORY 등재(커밋 `3920fa6`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>화면기록 OCR 복원</strong> — Pickle 작업 과정을 화면 녹화에서 역복원해 **표준과정 7-c**로 등재. 핵심은 "프롬프트보다 **기준 이미지(master pair)** 를 먼저 잠근다".</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>`tools/ep_brief.py`</strong> — 회차 기준 문서 `기준.md` 자동 생성, `gen_clip.py` 진입 시 자동 동기화.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>`tools/master_pair.py`</strong> — compose 무료 / gen·derive 각 **$0.04** / check. master 16:9 → scene1 9:16 파생.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>파이프라인 실증 $0.08</strong> — 파생 앵커를 `gen_clip --anchor-only`로 채택해 **추가 $0**. 2편(얼음낚시) 화면 OCR로 **프롬프트 3단 틀** 확정.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>ep101 「Fish Bun ASMR」 29.00s → `kQIY6-i1BQ8` · 12-10 11:00 KST</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>ep102 「Warm Milk for Two」 43.0s v2 → `pT_4DL5FuqM` · 12-11 11:00 KST (게이트 3종 통과)</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>ep103 「First Snow」 5컷 40초 → `jd7ZEixKzVM` · 12-12 11:00 KST</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>컷5 캐릭터 어긋남 근본 해결</strong> — 증상 패치가 아니라 원인 추적. `check_prop_placement` 게이트 신설(소품 위치가 컷 서술과 맞는지).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>썸네일 앞 0.5초 규칙 도구·발행 가드로 고정. 채널 언어·브랜드 필드 강제, 업로드 채널 검증, 삭제 금지 → `core/publish/retire.py`(private + publishAt 2027 은퇴).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>사고차량 4,614/4,624 (99.8%) · 대차차량 4,708/4,799 (98.1%) 판정.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>표준명 카탈로그 326 기준</strong> — 별칭 매칭이 아니라 카탈로그를 먼저 만들고 거기에 붙였다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>ep95 `UhFvhoEIyX4` 12-10 10:00 / ep96 `5hVdQauENUc` 11:00 / ep98 `msAGgZJXXXM` 12:00 (모두 private + publishAt 되읽기 확인).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>1차 0건 원인</strong> — `⛔ 확정 썸네일이 영상 앞에 삽입되지 않았다` 게이트. JOBS가 `gen/clips` 원본을 가리켰다. 우회 변수 대신 `tools/apply_thumbnail_front.py`로 `final/*_썸네일앞.mp4`를 정식 생성(dHash 2/2/1 통과). **`--out` 상대경로가 CWD로 떨어지는 버그** 발견·수정.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>썸네일 429</strong> — ep98·ep04·ep05·ep97·롱폼 ep01·ep02 6편 실패. 10분 간격 재시도도 429 → 일일 윈도우 소진 판단.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>ep99 보류</strong> — `shorts_우유건배_세로.mp4`에 오디오 트랙이 아예 없음(BGM −14 LUFS 표준인데 무음본).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>겹침</strong> — ep96 예약(12-10 11:00)이 ep101과 같은 시각.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>00:05 일일 메모리(12-08) → Notion 6,958자 전문 일치 검증 · 05:37 Wiki 신규 318 → 총 15,397 · 06:02 세계뉴스(`world_news_20261209.md`).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>08:30 통신3사 뉴스 · 08:31 자동매매 아침(읽기 전용) · 09:40 AI오전편 「벌꿀 수확」 `PP68r6BwsjY` 12:00 예약(배율 82.6x, 9문장 36.50s, −2.0dBFS) · 16:55 AI오후편 「로봇 60초 집 탐색」 `o7pB02ZOldA` 21:00 예약(배율 63x).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>16:09 주식 코스피 5,260.88 (−1.27%) · 코스닥 724.63 (−0.67%) · 외국인 −9,234억(4일 연속) / 기타법인 +9,491억 · 환율 1,319.9원 · WTI $82.29.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>16:05 자동매매 bear 노출 0% · 총자산 4,678,897원(−0.10%) · 예수금 90.0% · 체결 0건(3개 크론 모두 주문 없음) · 411060 −15.04% 보유 유지.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>리듬은 속도가 아니라 프레임이다</strong> — 배속 50%도, 소스 2배도 틀렸다. 24fps로 만든 뒤 한 장씩 버려 12fps를 만든다. 설명은 그럴듯한데 결과가 다른 처방이 가장 위험하다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>비싼 방법보다 먼저 무료 단계를 재라</strong> — ep02는 재생성 없이 정리만으로 암전·음량편차·클리핑을 0에 가깝게 만들었다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>TTS는 같은 문장도 길이가 흔들린다(실측 2.7s ↔ 4.9s)</strong> — 3회 뽑아 창에 들어오는 것을 고르고, 앞 무음 0.3초를 잘라야 입모양이 맞는다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>나레이션과 BGM이 같은 크기면 목소리가 묻힌다</strong> — 목표를 dB로 정하고 10dB 이상 분리한 뒤에야 판정한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>입모양 맞춤 줄은 '지정 시각'이 아니라 '실측 시작 시각'으로 검증한다</strong> — 에너지 상승점을 재서 오차를 ms로 확인.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>게이트는 파일 경로까지 검사해야 한다</strong> — 같은 게이트도 JOBS가 원본을 가리키면 0건이 된다. 통과 실패는 도구가 아니라 입력 경로 문제일 수 있다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>썸네일은 영상 앞 0.5초에 있어야 한다</strong> — 유튜브가 고르는 프레임은 앞부분이다. 별도 이미지 등록만으로는 부족하다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>삭제하지 말고 은퇴시킨다</strong> — 잘못 올린 영상은 private + publishAt 2027. 삭제는 채널 페널티.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>기준 이미지를 먼저 잠근다</strong> — 프롬프트 문구보다 master pair 이미지가 캐릭터를 더 세게 고정한다. 파생 앵커는 `--anchor-only`로 $0에 채택.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>표준화는 카탈로그가 먼저</strong> — 별칭 사전만으로는 99%가 안 나온다. 표준명 326개를 먼저 정하고 매핑한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-09</h3>
+										<p><strong>컷 소품 소유자는 키프레임에서 먼저 확인한다</strong> — 영상 5컷을 뽑은 뒤 발견하면 전부 버린다(ep104가 그래서 보류).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
 										<h3>2026-12-08</h3>
 										<p><strong>재생목록 이동</strong> — Story Maker에 남아 있던 롱폼 3편(ep01~03)·쇼츠 3편을 Momo 재생목록에 추가. 삭제는 하지 않음(BJ 지시: 유튜브 삭제는 페널티).</p>
 									</section>
@@ -17540,7 +17828,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-02: 23 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-09: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-09: 48 activities"></div>
 
 										</div>
 
@@ -17571,12 +17859,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-03: 43 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-10: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">금</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-11: 23 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-09-18: 11 activities"></div>
 
@@ -17673,17 +17961,17 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3032</div>
+										<div class="value">3080</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">209</div>
+										<div class="value">210</div>
 										<div class="label">활동 일수</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">5.6</div>
+										<div class="value">5.7</div>
 										<div class="label">일 평균</div>
 									</div>
 
@@ -17697,17 +17985,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1620</span></span>
+									<span class="category-tag">기타<span class="count">1663</span></span>
 
 									<span class="category-tag">연구<span class="count">428</span></span>
 
-									<span class="category-tag">자동화<span class="count">323</span></span>
+									<span class="category-tag">자동화<span class="count">325</span></span>
 
-									<span class="category-tag">운영<span class="count">161</span></span>
+									<span class="category-tag">운영<span class="count">162</span></span>
 
-									<span class="category-tag">개발<span class="count">160</span></span>
+									<span class="category-tag">개발<span class="count">161</span></span>
 
-									<span class="category-tag">설계<span class="count">136</span></span>
+									<span class="category-tag">설계<span class="count">137</span></span>
 
 									<span class="category-tag">협업<span class="count">9</span></span>
 
@@ -17909,7 +18197,7 @@ section h2 {
 									<section>
 										<span class="icon solid fa-bell"></span>
 										<h3>AI오전편</h3>
-										<p>매일 09:00 KST<br/>Job ID: <code>62c98b208d12</code><br/>상태: <span style="color:red">❌ error</span></p>
+										<p>매일 09:00 KST<br/>Job ID: <code>62c98b208d12</code><br/>상태: <span style="color:green">✅ ok</span></p>
 									</section>
 
 									<section>
@@ -18020,12 +18308,6 @@ section h2 {
 										<p>매일 08:30 KST<br/>Job ID: <code>01ac6a198912</code><br/>상태: <span style="color:green">✅ ok</span></p>
 									</section>
 
-									<section>
-										<span class="icon solid fa-bell"></span>
-										<h3>momo-shorts-move-day2</h3>
-										<p>once at 2026-12-09 17:10<br/>Job ID: <code>856be8b273e5</code><br/>상태: <span style="color:gray">❓ unknown</span></p>
-									</section>
-
 								</div>
 
 							</div>
@@ -18065,6 +18347,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-09 06:00 KST -->
+	<!-- Last updated: 2026-12-10 06:00 KST -->
 	</body>
 </html>
