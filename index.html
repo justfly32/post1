@@ -425,6 +425,228 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>ep03 TTS 마무리(00:04·00:27)</strong> — 제1화 F0 218Hz 기준 Callirrhoe, 4줄 창 맞춤 · 배속 1.20 우선 · 연주자 1.0초 뒤로 · 마지막 줄 여운 재합성(v10).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>ep02 리메이크 TTS 8줄(07:35) → v6(08:02 소녀 62s/70.5s 대사 신설·남자 "애기 신발 잃어버렸어") → v10(08:22 발성 구간(양끝 무음 제거) 기준 정렬·끝단 립싱크).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>립싱크 정본화(08:27~08:36)</strong> — Pickle 화면기록 실측과 비교해 `docs/립싱크_정본.md` 신설(구조는 동일, **립싱크만 방향이 반대**), YuNet 입벌어짐 실측 배치, `check_mouth_fit`(호흡 병합·0.12초 허용·exit 3), 게이트 v4.2 `lip_motion_lock` 추가(회귀 **19케이스** 통과).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>1~3화 합본 조립(09:03)</strong> — `fc_assemble_series` 신설(timeline.place duration 틱 사고 수정) → 카드 재제작(VectorCraft 장식+스크림+EffectCraft 모션) 합본 v4 → ep02 v11 덕킹 승인 확정 반영 **v5**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>오디오 믹싱 정본화(09:36)</strong> — `audio_mix`(스템·덕킹·마스터)+`fc_place_master`, 표준과정 7-i 등재, ep02 v11로 실증.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>업로드(09:55·10:04)</strong> — 쇼츠 3편 비공개(`upload_soundgirl`), 합본 롱폼 비공개 `T7svinHueL4`(1280×720·앞 0.5초 카드).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>ep04(10:12·10:28)</strong> — TTS 8줄(보이스 3종) 삽입, Pickle 덕킹본 위에 목소리 얹기 → EffectCraft 제목카드 5s + 카드 삽입본 v2(빗소리 바닥음, 164.9s).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>내레이션 TTS 12줄(11:41) + 도구 3건 수정</strong> — **창 여유 2%**·줄별 RMS 정규화·시퀀스 크기 소스 추종.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>마감(11:48) `fc_finish_episode` 신설</strong> — 제목카드·엔드카드(채널 공용)·자막 burn → 자막 **44px** 상향 재마감 → 비공개 업로드 `k_TcMO6cOwI`(카테고리 정정·포스터 썸네일).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>v3 마감(19:56)</strong> — 간판 delogo·SFX 6·영문 자막·**−13.5 LUFS**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>업로드(20:01) `pHsa39Hgqnw`</strong> — 비공개 · Momo Shorts · 채널검증/재생목록 가드.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>`tools/gen_ep.py` 단일 진입점 신설(20:37)</strong> — `new→brief→approve→gate→anchor→clip→post→finish→verify` 순서 강제, release/thumb 게이트 일반화. **우회 플래그 없음**(게이트 전 생성 차단 = 과금 0).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>★감사(20:25·20:51)</strong> — "사후판정 O"를 파일 존재만으로 보고했으나 실제 `_post_gate.json`은 `ok=false`(char_sheet 미생성). 대조시트 생성 후 재판정 `ok=true`. **PASS여도 실패항목을 읽는다**를 규칙에 추가.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>ep02 「츄르」</strong> — `HERMES_AR` 미전달로 가로 1280×720 실패분 **$0.24 보존**(삭제 금지), 수정 후 720×1280 8.000s·192f 확정, 누적 **$0.52**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>`docs/규칙_기본.md`(공통 13조·강제지점 명시) + 시리즈 규칙 카드 자동생성 + 읽는 순서 강제(21:02).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>매체별 분할(21:35)</strong> — `규칙_이미지·영상·음악.md` 신설(피클 references 대응), 읽는 순서 12개로 확장.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>읽는 순서를 코드로(20:56)</strong> — 해시 기록, 변경 시 생성 차단. `기준.md` 자동 생성(ep_brief 통합), 프로파일 species/face_ref.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>keyframes(23:29)</strong> — 피클식 일관 키프레임 매트릭스(전언+장면+후문 고정·패널별 캐릭터 필터·3×4 시트) + 규칙_이미지 §6.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>체계 완성(23:34)</strong> — `규칙_대본`·`규칙_발행` 신설, `check_rules` 무결성 검사, 시리즈 카드 **17개**, 읽는 순서 14개.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>`규칙_기본 §14` 시리즈 착수 절차 + `_series_final` 게이트(status=final 이전 생성 차단)(23:37).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>draft 시리즈 12개는 의도적으로 유지(23:38, BJ 지시).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>하루를반복하는소년·할로윈-단편·멈춰버린순간·반쪽-식탁·수취인불명·시간을사는노인·비오는날의우산 → `series/단편-애니/작품/<작품>` 7편 git mv(파일 무변경·용량 327M 그대로).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>`resolve_ep_dir` 확장(`단편-애니/<작품>` 표기·작품 하위 epNN 탐색), `gen_ep.series_meta()`</strong> — 규칙 카드는 **묶음**, 프로파일은 **작품**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>tools·scripts 71개 파일 경로 갱신(잔여 참조 0건), 낡은 작품별 규칙.md 7장은 `docs/_archive/` 보관(삭제 안 함).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>00:05 일일 메모리(12-09) → Notion · 05:37 Wiki 신규 366 → 총 15,749(+352) · index.db 201.2MiB · 크론 24h 에러 0건(36h 311파일 교차확인).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>09:45 AI오전편 「유리 공예 거대한 바다거북이 완성됐다」 `gRm5woUDjjo` 12:00 예약(배율 381.9x, 9문장 34.6s, Gemini Charon 약 15원).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>16:30 AI오후편 「청바지 제조 실 안쪽은 하얗게 남는다」 `eKKIUAakVG4` 21:00 예약(모모타로 24분30초 72.1x, 9문장 34.66s, TP −2.8dBFS).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>16:07 주식</strong> — 코스피 **5,351.09(+1.71%)** · 코스닥 733.78(+1.26%) · 코스피200 823.90(+1.88%) · 환율 1,321.2원 · WTI $82.35 · 국고3년 3.612%. 미 반도체 반등으로 3.1% 갭상승(고점 5,445.97) 후 외국인 매도 전환, **동시만기 변동폭 153p**. 수급 코스피 개인 −6,914억·외국인 −4,569억·기관 +2,079억·기타법인 +9,440억.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>16:02 자동매매 bear 58일째 · 노출 0% · 총자산 4,682,887원(+3,990, +0.09%) · 예수금 89.9% · 금 411060 21주 −14.32% · 체결 0건(코어 리밸런스 밴드 내).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>TTS 기본 모델을 gemini-3.8-flash-tts로 전환(14:01)</strong> — global 로케이션·`speech_metadata.style`·WAV 응답 대응, 스모크 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>"파일 있음"은 "통과"가 아니다</strong> — 사후판정 O를 파일 존재로 읽어 실패를 성공으로 보고했다. 게이트는 `ok` 값과 실패항목까지 읽어야 한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>규칙은 문서가 아니라 코드로 강제한다</strong> — 읽는 순서 해시·`_series_final`·`gen_ep` 단일 진입점. 게이트 전에는 생성 자체가 안 되므로 과금도 0.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>립싱크는 방향이 반대</strong> — Pickle은 소리→입, 우리는 입→소리. 구조가 같아도 기준점을 반대로 잡아야 맞는다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>비슷한 시리즈는 묶는다</strong> — 7개 단편을 하나의 앤솔로지로. 폴더 이동만으로 회차·규칙이 단순해졌다(내용 무변경).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>생성물은 나오는 즉시 보여준다</strong> — 재생성·마감 판단을 먼저 하지 않는다(연출 의도일 수 있음).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>오디오는 스템·덕킹·마스터 3단으로 정본화</strong> — 그때그때 맞추면 회차마다 처음부터 다시 한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-10</h3>
+										<p><strong>지수가 올라도 수급이 뒤집히면 되돌린다</strong> — 갭상승 3.1% → 외국인 매도 전환 → +1.71% 마감.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
 										<h3>2026-12-09</h3>
 										<p><strong>외장 아카이브 발굴</strong> — `ssd_archive`에서 ep02 원본을 찾아 내부로 복사. 작업 자체가 없던 게 아니라 **파일이 외장에만 있었다**.</p>
 									</section>
@@ -17859,7 +18081,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-03: 43 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-10: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-10: 37 activities"></div>
 
 										</div>
 
@@ -17890,12 +18112,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-04: 32 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-11: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">토</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-12: 15 activities"></div>
 
 											<div class="heatmap-cell level-3" title="2026-09-19: 4 activities"></div>
 
@@ -17961,17 +18183,17 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3080</div>
+										<div class="value">3117</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">210</div>
+										<div class="value">211</div>
 										<div class="label">활동 일수</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">5.7</div>
+										<div class="value">5.8</div>
 										<div class="label">일 평균</div>
 									</div>
 
@@ -17985,17 +18207,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1663</span></span>
+									<span class="category-tag">기타<span class="count">1694</span></span>
 
 									<span class="category-tag">연구<span class="count">428</span></span>
 
-									<span class="category-tag">자동화<span class="count">325</span></span>
+									<span class="category-tag">자동화<span class="count">326</span></span>
 
-									<span class="category-tag">운영<span class="count">162</span></span>
+									<span class="category-tag">운영<span class="count">165</span></span>
 
 									<span class="category-tag">개발<span class="count">161</span></span>
 
-									<span class="category-tag">설계<span class="count">137</span></span>
+									<span class="category-tag">설계<span class="count">139</span></span>
 
 									<span class="category-tag">협업<span class="count">9</span></span>
 
@@ -18347,6 +18569,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-10 06:00 KST -->
+	<!-- Last updated: 2026-12-11 06:00 KST -->
 	</body>
 </html>
