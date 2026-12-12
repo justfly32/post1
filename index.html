@@ -424,6 +424,258 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>00:03 복도 v3 재생성으로 화풍 일치(2D 셀 배경 원화) → 게이트 PASS 12 / FAIL 0 → 캔버스 승인 → 앵커 착수.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>게이트 오탐 4연속</strong> — 전부 "검사 대상 ≠ 전송 문자열" 불일치. ① raw 장면 텍스트 검사 → `gen_ep.image_prompt()` 신설로 생성·검사가 같은 함수 사용 ② 조립 프롬프트 900자 초과 → 이미지용 짧은 화풍(`style_image`) + 핵심 네거티브 9개로 분리(컷1 707자) ③ 금지문 부정 판정 거리 30자 한계 → `lettering`이 45자 뒤라 "그려라"로 오판 → 문장 단위 부정 판정 ④ `규칙.md` 재생성으로 문서 해시가 바뀌어 13컷×3회 전부 차단 → 배치 시작 시 `gen_ep docs` 자동 실행.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>앵커 15장 $0.52 (장소 그룹 14개 + 마지막컷) → 판정 11장 사용 / 3장 `edit`로 부분 수정 $0.12 → 1화 앵커 확정 $0.76. 글자·숫자 15칸 전부 0, 화풍 15칸 유지.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-columns"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>첫 클립: 영어 안내방송("Sector violation detected…")을 지어냄 → 원인은 내 프롬프트("Natural Korean dialogue where someone speaks…"를 무대사 컷에도 넣음). 세계관 판단: 2061 행정 시스템은 한국어·절차적 발화만 허용, 영어 회화체·장면 해설은 반려. clip01_v3을 첫 클립으로 확정.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>15컷 클립 $1.16 → Veo Lite가 한국어 발성 성공(컷31·49·88). 영어 안내 12컷은 후반 음성 교체. 첫 마감본 61초: SFX 22개 + BGM −9dB(대사 구간 −4dB 덕킹) · −17.3 LUFS.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>1막 36컷 Omni 완성 150.14초 · $11.25(Omni 139.5초 $9.70 + 테스트 $1.05 + 컷28 Veo $0.50). 컷28은 입·턱 극클로즈업이 `minor safety` 3회 거부 → 문구로 못 뚫고 시작 이미지가 문제였음.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>Veo 단가·스펙 착오 정정: Lite $0.05/s·참조 이미지 미지원·4/6/8초만 → Fast $0.10/s(참조 3장·한 인물·8초 고정) → Gemini Omni 1.2 Flash $0.0695/s(720p, 참조 6장, 3~15초) 가 Fast보다 40% 싸 기본 엔진 Omni로 전환. Seedance 2.5는 참조 50개(오디오 레퍼런스로 목소리 고정)·$0.2312/s.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>360p 채택: 360p $0.0232/s · 720p $0.0695 · 1080p $0.104 · 4K $0.2085 → 같은 돈으로 3배 더 뽑기. `epNN/refs/_cost_ledger.json` 원장 신설. Vertex 직결 유지(OpenRouter 경유 금지), 크레딧 소진 시 첫 실패에서 배치 중단하는 `_billing_stop()` 추가.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>손해 실측: 그날 $19.75 중 $18.90 폐기. 원인 5개</strong> — ① 앵커 33장을 각각 독립 생성 → 컷마다 다른 복도(결과 밝기 편차 27·앵커 간 색거리 최대 3.87) ② 영상에 참조 1장만 전달 ③ 접합부 색·밝기 점프 ④ 게이트가 "이어짐"을 검사하지 않음 ⑤ 내가 전체 구조를 안 읽고 컷을 개별 항목으로만 처리.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-columns"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ 판정 2줄: "앵커를 저렇게 많이 그리면 어쩌나. 화면 전환할 때만 앵커가 있어야지" · "영상 전체를 이해하면 어디서 장면 전환이 되는지 판단 기준이 있어야 하는데 넌 그 시스템이 없다. 피클은 있다."</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>→ anchor_plan.py(대본 전체 → 테이크 → 앵커 위치 선확정, `docs/anchor_plan.json`) · anchor_chain.py(직전 클립 마지막 프레임 이어받기) · sequence_gate.py(접합부 밝기·색·구도 편차 수치 검사) · `gen_ep clip`이 계획 없는 앵커·이어받기 불가.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>1화 계획: 118컷·480초 → 테이크 41개·앵커 14장·이어받기 27회.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>1막 재작업 결과: 앵커 36장 → 3장, 이어받기 31회, 이어짐 통과율 20% → 89%, 149.00초 · $3.60.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>조립 버그: `act_assemble.py`가 `-an`으로 클립 오디오를 제거 → 소리 없는 v2를 BJ께 보냄. 복구(v3) + 오디오 스트림 없으면 조립 실패로 검사.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-columns"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>입술 문제: 시스템 안내에 서하 입이 움직임 → ① 화자≠서하 컷에 "she does not speak, lips closed" 강제 + 게이트 ② 진짜 원인은 구도</strong> — 시스템 안내 22컷이 전부 close-up/macro라 지시를 이김 → 3막 8컷을 insert로 교체. BJ가 "얼굴만 얼려붙이기(B안)"는 금지.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>음성 잘림: 대사 28컷 중 12컷이 클립보다 김(부족 33.5초). 한국어 초당 4.2자</strong> — 51자를 5초 클립에 못 넣음 + "one short line" 지시가 뒷문장을 버림. BJ: "**길이보다 연속성**. 필요시 대사를 짧게 만들면 돼" → 2막부터 대사 예산 적용(초과 0컷).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>2막 완성 160.23초 · $3.92(앵커 4장 $0.20) · 이어짐 94%.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ: "복도에서 5분 넘게 뭐하냐. 재미없게" → 생성 0원 재편집 188초 → 89.7초(컷 47→21, "서하." 5회→2회).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ: "이거 시나리오 감독이 쓴 거 맞아" → 아니요, 제가 썼습니다. 2막 180초 중 검증 단말 107초(59%)</strong> — 장소 5개인데 사건이 하나.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ: "문제 생기면 다 규칙으로 해결하려 하네. 시나리오가 잘못돼서 생긴 문제잖아."</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-columns"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>피클 1화 수치 비교: 피클 67컷·평균 7.1초·발화 점유 86%·대화 상대 사람2+로봇1 / 우리 118컷·4.0초·47%·시스템 31 : 사람 1.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-book"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ가 피클 2화 제작 화면녹화(24.8초) 제공 → 규격 학습: 480초·64컷·4막·6/8초·음절 예산·비용 산출을 파일로. → ep01 v2 64컷·480초(1막 12/2막 20/3막 20/4막 12) 재작성, 음절 예산 위반 0.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ 컷 연결 3원칙 전달 → 전부 구현·검증: 하드 컷(막 전환만 0.4초 암전) / 앰비언스 한 트랙으로 이음새 덮기(무음갭 0, −14.5 LUFS) / 샷 크기 교차(wide·medium·close·insert).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>테스트 컷 03·05($0.42)에서 주인공이 늙어 보임 → 원인은 시트가 아니라 내 프롬프트("34-year-old… tired calm eyes"가 20대 시트와 충돌). 나이 지시 제거 + 네거티브 A/B → 얼굴·나이 금지어는 불필요(네거티브는 text/letters/subtitles/watermark 4개만).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ: "이렇게 내가 하나마다 다해야 해?" → 승인 단위는 블록(막 단위 결과물·돈 결정·2회 실패만 올림), 컷별 승인 요구 금지.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ: "키프레임은 6~8초 컷마다 '그 컷 첫 화면' 1장. 1막 12컷이면 12장. 앞 프레임을 계속 물리면 복사본의 복사본이 된다" → 내 앵커 26장 모델 폐기, 컷마다 키프레임 + 참조는 원본 마스터 시트로 규칙 변경.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>아동 등장은 `minor safety`로 무조건 거부(프롬프트로 못 뚫음) → 지윤은 어깨 너머·흐린 유리 실루엣·목소리만으로 연출 변경. 1막 v3 90.00초 · $3.1.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ "잠시 중지, 익힌 것만 기억" → 스킬 `cut-keyframe-pipeline` 신설 + `규칙_대본/이미지/영상/기본.md` + `STATE.md` + 비용장부 $3.78(정상 2.16 / 낭비 1.62).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ가 `github.com/ChetasLua/the-last-page` 제시(모델 0·이미지 0·폰트 0, 65초 2048×1152, 프레임=f의 순수 함수·시드 고정 = 100% 결정론).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>`tools/proc_corridor.py` 540줄</strong> — 3D 핀홀 카메라 + 역호모그래피 + z-버퍼 + 코드 텍스처(콘크리트 fbm·타일 줄눈·물때)로 **절차 생성 복도 3샷 렌더 성공**(0원).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ "모모와 버니로 30초" → AI 생성으로 $2.81 사용 → "내가 언제 영상 생성하라고 했나. 저거로만 하라고 했지" → 코드 렌더로 재작업(0원·358프레임 9분).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>저장소 실제 방식 재독: ① 모든 단위가 붓질(numba 스트로크 래스터) ② 실루엣은 손으로 쓴 잉크 셀(pycairo 2배 슈퍼샘플·Catmull-Rom) ③ 샷별 연출 모듈 → 붓 엔진 + 마스크 거리장으로 부피(3D 음영)를 얹는 방식 구현.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>BJ "github에 있는 방식 그대로" → 저장소 클론 후 `tools/clayfilm/`(cam·paint·brush·ink·comp) 1:1 이식, 4샷 30초 렌더.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>23:41 "엄청 오래 걸리네" → 프로파일링: 잉크선 1개 2초 · 프레임당 53초 → 거리장 방식 교체 착수(미완).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>생성 물량을 늘리는 게 문제가 아니라 '전체 구조'를 먼저 읽는 게 문제였다</strong> — 앵커 33장·클립 36개를 뽑아도 장면 지도가 없으면 전부 폐기된다. 계획(anchor_plan) → 생성 강제 → 접합 검증(sequence_gate) 3단이 없으면 돈만 쓴다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>같은 방을 매번 새로 그리면 다른 방이 된다</strong> — 이미지 모델은 카메라가 아니라 화가다. 정본에서 파생(edit)하고, 화면 전환 지점에만 새로 그린다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>검사와 전송이 다른 문자열이면 게이트는 거짓말을 한다</strong> — 오탐 4연속이 전부 이 불일치였다. 프롬프트 조립은 한 함수에서만.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>구도가 지시를 이긴다</strong> — 얼굴을 크게 잡으면 "말하지 않는다"는 문장이 무효. 입 문제를 프롬프트로 풀려 한 게 오판이었고, 컷을 insert로 바꾸니 해결.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>대사 길이는 감이 아니라 초당 4.2자로 계산한다</strong> — 51자를 5초에 넣는 건 물리적으로 불가능. 길이보다 연속성이 우선이면 대사를 줄인다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>규칙을 늘리는 건 감독의 일이 아니다</strong> — 반복되는 문제의 뿌리가 대본이면 규칙이 아니라 대본을 다시 쓴다(BJ 지적).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>"저거로만 하라"는 지시는 대체 수단 금지까지 포함한다</strong> — 코드 렌더 지시를 AI 생성으로 넘겨 $2.81을 날렸다. 지시의 경계를 먼저 확인한다.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-12</h3>
+										<p><strong>단가는 기억이 아니라 문서로 확인한다</strong> — Lite/Fast/Omni를 뒤섞어 쓰며 3일치 판단이 틀렸다. 모델·해상도·초당 단가를 상수로 정본화.</p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-file-invoice"></span>
 										<h3>2026-12-11</h3>
 										<p><strong>08:26 BJ: "피클은 plan.md로 기획 → skii.md에서 기술 → image.md/music.md 순서도가 있다. 미디어 에이전트는 어떻지" → 솔직한 결론: 우리에게 없던 건 기획(plan) 단계. `brief.json`은 기계용 값이고 사람이 읽는 기획 문서가 없었다. `docs/순서도.md` + 시리즈 `plan.md` 신설.</strong></p>
@@ -18150,8 +18402,6 @@ section h2 {
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">월</div>
 
-											<div class="heatmap-cell level-4" title="2026-09-14: 13 activities"></div>
-
 											<div class="heatmap-cell level-4" title="2026-09-21: 10 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-09-28: 8 activities"></div>
@@ -18329,7 +18579,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-05: 31 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-12: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-12: 42 activities"></div>
 
 										</div>
 
@@ -18360,6 +18610,8 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-06: 25 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-13: 0 activities"></div>
+
 										</div>
 
 									</div>
@@ -18369,17 +18621,17 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3148</div>
+										<div class="value">3190</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">212</div>
+										<div class="value">213</div>
 										<div class="label">활동 일수</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">5.8</div>
+										<div class="value">5.9</div>
 										<div class="label">일 평균</div>
 									</div>
 
@@ -18393,17 +18645,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1720</span></span>
+									<span class="category-tag">기타<span class="count">1756</span></span>
 
-									<span class="category-tag">연구<span class="count">429</span></span>
+									<span class="category-tag">연구<span class="count">430</span></span>
 
 									<span class="category-tag">자동화<span class="count">327</span></span>
 
+									<span class="category-tag">개발<span class="count">165</span></span>
+
 									<span class="category-tag">운영<span class="count">165</span></span>
 
-									<span class="category-tag">개발<span class="count">162</span></span>
-
-									<span class="category-tag">설계<span class="count">139</span></span>
+									<span class="category-tag">설계<span class="count">141</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -18749,6 +19001,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-12 06:00 KST -->
+	<!-- Last updated: 2026-12-13 06:00 KST -->
 	</body>
 </html>
