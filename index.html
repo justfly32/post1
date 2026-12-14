@@ -424,6 +424,96 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>차량 모델 표준화 3차</strong> — 사고 표준화율 99.96%** — 규칙을 더 고치는 대신 **원문 그대로 → 표준명 매핑표(370건)**를 만들어 최우선 적용. 확인필요 555 → 428 → **10건**, 표준명 종류 915 → 859. 매핑 근거는 전부 파일 내 근거·원문 코드·카탈로그로 한정(기존 산출물에서 긁은 14,220쌍은 열 대응 오류가 섞여 폐기).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>카탈로그 66종 신설</strong> — 국산·수입 누락분(기아 모하비, 토요타 크라운, 현대 투싼·팰리세이드, 쉐보레 10종, BYD 아토3·씨라이언7, 벤츠 EQ 라인, BMW XM·X3M·X4M·i5, 아우디 S4·S6·RSQ8, 포드 브롱코·쿠가 등). kW/kWh는 차종이 아니므로 표준명에서 제외.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>산출물 3종</strong> — `별지대차내역_투투_261214_표준차량.xlsx`(시트 `23.09.01~12.31 최종` + `표준차량모델` + `표준차량_기준`), `표준매칭_검토_투투_261214.csv`, `작업보고서_차량모델표준화_261214.md/docx`. 25,628행 · 표준사고차종/표준대차차종 신규 2열.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>스크립트 수정</strong> — `standardize_rental.py` 헤더 행 자동 탐지(백업 `.bak-261214-headerrow`), 별칭 충돌 10건 정리(`X6 → BMW X7` 오매핑 등).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>심해 세계관 정본 승격(`c6acecd`)</strong> — `series/심해-…-파일/세계관_정의.md`(11.7KB) 신설·구버전 파일에 포인터 삽입·`지침_정본_지도.md` 등록·HISTORY 추가. 규격 이중 표기(설계 106컷 ↔ 현행 64컷), 음성 예외(HeyGen 통째·켄번즈 무대사만), 현행 단가, 제작 현황 반영. `check_rules` PASS.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>피클에 두 세계관 공유(`6e56298`)</strong> — `inbox/2026-12-14_10_심해기억_세계관_공유.md` 6.8KB + 첨부 4건 31KB(심해 정본·기록보관소 정본·characters.json·10화 아크). 검토 요청 4건(4층 구조 전달력 / 기록삭제=사형 ↔ 12배 시간 / 등급 없는 사람의 계약·계좌 / 크로스오버가 본편을 앞지르는가).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>외장하드에서 심해 1분 테스트 확인</strong> — `/Volumes/My Passport/my-media-agent/심해-애니판30/묶음01/stage/ep01_raw.mp4·ep02_raw.mp4`(60.15·60.33초·1080×1920·3D 애니·자막 구움) = 문의한 애니판 1분 테스트. film01 1막 3종(v1·v2·16컷 조인본, 실사풍 60초)도 전송. 가로 16:9는 `ep16/live_16x9` 15.2초 1건뿐, 1분 가로본은 드라이브에 없음. 로컬 임시복사 6파일 약 153MB 정리(BJ "없애도 돼") — 외장 원본 무변경.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>피클 세계관 반영 완료(`c819e8d`)</strong> — 시간 회계 **A안**(`아래 시계 = 위 시계 ÷ 360 + 3년`, L1↔L2 12배·L2↔L3 30배), 등대 처분 3분류(잠금·말소·보관, 실종=잠금), 크로스오버 장치 4→2(C13 유지·C12 `RESIDUAL —`·알림음 C64)·C01 내레이션 삭제·2061.11.19 04:00, 기록보관소 P0 3건(튕긴다/정지 2단계/숫자 모집단 16만·1,204·80만 분리), 10화 아크 예산 화당 $26.2(10화 $262), 표준 **v1.0.7** 교체, 2099 전조 금지 `world_rules` 자동 생성.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>세계관 정리본 제시</strong> — 《심해》=잔향 4층(L0 표층시·L1 관측소 4,000m·L2 아래층 12배 느림·L3 해연)·규칙 5개·30화 완결·대사컷 HeyGen 통째 / 《기록 보관소》=2061 검증 불가=거절·등급 없음·권력 3곳(벤더·보험·표준위원회)·반전 3 / 《기억 복원 상담소》는 별개 작품(검토 대기).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>피클 지적 수용</strong> — ① 12배·365배·미래 오프셋 세 축이 한 등식으로 안 묶임(P0) ② "80만 명이 튕긴다/풀린다" 정반대 기재 ③ 2030→2061→2099 직선 연대가 《메모리 제로》 canon과 충돌 ④ 표준 v1.0.7 반영 8건 중 2건은 1화 뽑으면 즉시 위반.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cogs"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>통합 세계관 마스터 정본</strong> — 피클 `outbox/16`(50KB, v1.0) → `17`(36.8KB, v1.1): ④단계를 **전쟁은 한 차례·멸망 원인은 환경 붕괴+바이러스·일부는 다른 행성으로 선별 이주·남은 의식은 기계 AI가 04:00 리셋으로 유지**로 최종 개정(초안 17은 폐기). outbox 총 19건.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>크론 정상</strong> — 00:03 메모리동기화 / 05:35 llm-wiki **16,068 → 16,199**(+131, 신규 130·갱신 82) / 06:01 개인사이트 `21ac37c`·위키백업 `d9e581f`(변경 0) / 09:01 스킬 드리프트(스킬 184→200, 중복 5쌍, `episode-master-finishing` 흡수 형태) / 09:02 주간 보안(디스크 69%·`.hermes` 16G·MCP OAuth 오류 6건) / 08:32 통신3사 뉴스 9건 / 12:00 AI오전편 `xNNNt7yOpgU` "카우보이 모자 기계 없이 손으로 만든다"(배율 116.6x) / 21:00 AI오후편 `aLKz-_Pob0g` "티파니 램프 유리 조각을 손으로 이어 붙인다"(160.9x, 0.79 크롭).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>데일리 주식</strong> — 코스피 5,131.24(+1.32%)·코스닥 734.17(+3.71%)·원/달러 1,322.30. 외국인 −9,616억(7거래일 연속 매도)을 기타법인 +9,382억이 흡수 → 반발 매수 성격. 보안 테마 상한가 다수.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>자동매매</strong> — bear·노출 0%, 총자산 4,674,277원(당일 +0.12%), 금 ETF 21주 −15.88%, 오늘 체결 0건.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-14</h3>
+										<p><strong>심해 무대사 비율</strong> — 현 가정으로 32/64=50.0%로 v1.0.7 추격화 상한에 정확히 닿음(43.75%로 내리려면 컷 2개에 대사 추가 필요) → BJ 선택 대기.</p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-check-circle"></span>
 										<h3>2026-12-13</h3>
 										<p><strong>피클 브리지 개통</strong> — 앱 직접 대화는 불가(창 0개·로컬포트 없음·DB 암호화)로 진단하고, 비공개 GitHub 레포 `justfly32/pickle-bridge`(inbox/outbox 우편함)를 만들어 첫 왕복 성공(1분 26초). 10분 주기 '피클 대화 요약' 크론을 걸어 왕복 요약이 이 채팅에 자동으로 올라오게 함. 하루 결산 **보낸 5건 / 받은 12건**.</p>
@@ -18534,7 +18624,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-07: 40 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-14: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-14: 15 activities"></div>
 
 										</div>
 
@@ -18565,12 +18655,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-08: 51 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-15: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">수</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-16: 10 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-09-23: 7 activities"></div>
 
@@ -18729,12 +18819,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3208</div>
+										<div class="value">3223</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">214</div>
+										<div class="value">215</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -18753,17 +18843,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1770</span></span>
+									<span class="category-tag">기타<span class="count">1779</span></span>
 
-									<span class="category-tag">연구<span class="count">431</span></span>
+									<span class="category-tag">연구<span class="count">432</span></span>
 
-									<span class="category-tag">자동화<span class="count">328</span></span>
+									<span class="category-tag">자동화<span class="count">329</span></span>
 
-									<span class="category-tag">개발<span class="count">165</span></span>
+									<span class="category-tag">개발<span class="count">166</span></span>
 
-									<span class="category-tag">운영<span class="count">165</span></span>
+									<span class="category-tag">운영<span class="count">166</span></span>
 
-									<span class="category-tag">설계<span class="count">143</span></span>
+									<span class="category-tag">설계<span class="count">145</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -19115,6 +19205,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-14 06:00 KST -->
+	<!-- Last updated: 2026-12-15 06:00 KST -->
 	</body>
 </html>
