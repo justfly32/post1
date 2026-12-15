@@ -424,6 +424,102 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>차량 모델 표준화 3사(별지 베스트·센트럴·에스)</strong> — 사고 6,484행 표준화율 **98.63%** + 브랜드만 확정 76건 = **99.80%**(6,471/6,484), 대차 6,754행 **99.39%** + 브랜드 41건 = **100.00%**. `표준사고브랜드/표준대차브랜드` 열 신설(모델 미상 행도 살림), 차량번호사전(`--plate-dict`, 파일 간 상호 보완), 원문 매핑 464건·카탈로그 443행. **버그 3건 수정**: ①openpyxl 저장 한글 inlineStr 엔티티 → `html.unescape` ②새 시트 주입 `xmlns:r` 누락 → 루트 `<workbook>` 선언 ③시트 중간 반복 헤더·`<교체내역>` 행 확인필요 오염 → skip 가드. 3사 xlsx 3종 납품. **남은 130건**(브랜드만 115·코드 11·이륜차 4)은 카히스토리 유료 조회라 승인 없이 멈춤.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>《기록 보관소》 ep01 v3→v4 재작성(86컷/480초, 막별 90·150·138·102)</strong> — 피클 지적 수용(B안): 8초 컷 75%→**26.7%**(23컷), 카메라 정지·"말만 줄인 대본" 해소, 콜드오픈 C04~C06 0:00, 3막 추격 비트·노점 4막 이동, 카운트다운 3지점(C12 30:49:00·C30 28:49:14·C52 28:46:30), 무대사 55/86=64.0%(진단값). 게이트 전부 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>표준 v1.0.9(역동성 강제) 반영</strong> — 피클 통지(`ab9036a`, `check_dynamics.py` 신설): 완전 고정 30% 상한·대사/내레이션 컷 정지 금지·정지 묘사 금지어 17종 게이트 3종. `docs/규칙_영상.md` "대사 컷 전부 고정" 문구 삭제. v1.0.8(무대사 비율 게이트 폐지)은 우리가 먼저 바꾼 것과 문구 일치 → 추가 수정 0.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>《기록 보관소》 연대 2061 → 2051 반영</strong> — 피클 통지(세계관·메타·규칙·kf, 2061 잔존 0). 통합 연대기: 2030 기억망 → 2051 기록 보관소 → 2070~80 심해 → 2090년대 전쟁·환경·바이러스 → 2099 선별 이주 → 재촬영 《메모리 제로》.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>ep01 v4.1 작성</strong> — 피클 outbox16 조건부 승인 **P0 5건+P1 8건** 반영(P0-A C34 4→6초·C43 6→4초 / P0-B 문장 정본→시트 4장 재생성 / P0-C RESIDUAL·잔재 삭제 / P0-D 86컷·5.5초 / P0-E 키릴 «ее»→그녀와). 피클 스크립트 직접 실행 — `verify_v4.py` PASS, `check_dynamics.py` PASS(none 15=17.4%·대사컷 none 0). 로컬 커밋 `6a8d690`, 회신 `inbox/15` 푸시 `bb1af9d`.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>무대사 비율 강제 폐지(`7f70a27`)</strong> — 「★[강제] 대사 비중」 → 「권고·진단 눈금」, `script_ratio_check.py` exit 0 진단 도구로. 기준: "모든 대사 컷은 화면 정보가 동반되는가". 피클 표준 v1.0.7 §2-2도 참고값 조율 요청.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>대본 피클 공유(`inbox/13`, 첨부 6건 113KB)</strong> — ep01 v3 대본·UI·세계관 정본·10화 아크·규칙·kf_list 64행, 검토 요청 6건. 최장 음절 표기 오류 정정(8초 최대 22·6초 11) 후 재푸시 `91f03ee`. 계속 피클 교환: 세계관 v1.1 확인 회신 / 표준 v1.0.8 / 연대 2051 / ep01 v4 검토 / 표준 v1.0.9 → 전부 반영.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>1막 키프레임 16장 생성 시작</strong> — 15/16 완료(옛 시트 기준, c11만 Vertex 429 재시도), 지출 **$0.53**. c04 판독판 인서트 눈 확인 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>arch-maker 기능 3개 추가(`src/App.jsx` 커밋 `83b098e`, 80줄)</strong> — 원당동 1000-15 상가주택 3D 평면.html 참조로 ①용도별 색+범례(8색) ②저벽 도미노 모드(1.1m, doorH 자동 축소) ③대지지표 한 줄+층별 면적 HUD(건폐율 59.9%·용적률 206.1%, 초과 시 빨간). `npm run build` 2.8s·콘솔 에러 0, dev 5173 재기동(옛 PID 927·1886 정리). 3D 그림은 WebGL 헤드리스 미표현 → 브라우저 확인 요청.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>AI 해외화제 2편</strong> — 오전 `pqrQpjwqIbk` "바이올린 제작 0.1mm 깎아 소리를 맞춘다"(배율 155.8x, 12:00 예약, GATE PASS), 오후 `FsMmiQ1iKxk` "종이 등불 화지 이어 붙여 이음매 없이 완성"(41.9x, 21:00 예약, -14.07 LUFS). 일일 2편 상한 준수. 남은 수동: category 24 드리프트·`containsSyntheticMedia` 수동 표시.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>데일리 주식 분석</strong> — 코스피 5,010.04 ▾121.20(-2.36%) 장중 4,899.99까지 밀린 뒤 110p 반등 5,000선 사수, 코스닥 740.52(+0.86%). 외국인 -2조8,239억(**8거래일 연속 매도**), 개인 +1조6,905억. 핀테크/스테이블코인(쿠콘·웹케시·더즌) 상한가, 은행권 급락(NIM 우려). Drive·Notion·이메일 발송 완료.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>자동매매 저녁 브리핑</strong> — bear **46거래일째**(10/13~), KOSPI -2.36%, 총자산 **4,679,212원**(+0.11%), 예수금 90.0%, 금 ETF 21주(10.01%, -14.99%), 체결 0건. 코어 금 10% 밴드 내 리밸런스 무주문.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>크론 정상</strong> — llm-wiki **16,199→16,290**(+91, 신규 92·갱신 83, 크론 에러 0건·발행 403 사고 2건 4~5일째) / 개인사이트 `2323c8a` / 위키백업 변경 0 / hermes 최신 버전 확인(v1.0.4 = 커밋 `3158e07`, 로컬은 **v0.21.5 dirty** 40621컷 뒤처짐 → `hermes update` 대기).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>시트 정본 방향 결정</strong> — BJ "권고대로" → ①시트 채택·한정우 재생성, 이후 되집어 문장 정본으로(시트 4장 재생성 $0.30: 한정우✅·상담원✅·노점인✅·서하⚠ 앞머리 잔존 "no bangs" 3회 실패). BJ 결정 대기: 서하 앞머리(권고=문장 `straight bangs` 추가).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>키프레임 재생성 승인</strong> — BJ "권고대로 해"(22:35) → 1막 16장 재생성 시작, **22:47 사용자 개입으로 중단**("Operation interrupted", 원당동 HTML → arch-maker로 화제 이동). 재생성 결과·지출 미보고.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-15</h3>
+										<p><strong>피클 조건부 승인 후 반영 진행</strong> — 시트 4장(문장 정본) 재생성 + v4.1 완료(커밋 `6a8d690`) 후, 유료 생성 전 금액 보고 — 화당 $27.4/10화 $274, 승인 대기.</p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-bug"></span>
 										<h3>2026-12-14</h3>
 										<p><strong>차량 모델 표준화 3차</strong> — 사고 표준화율 99.96%** — 규칙을 더 고치는 대신 **원문 그대로 → 표준명 매핑표(370건)**를 만들어 최우선 적용. 확인필요 555 → 428 → **10건**, 표준명 종류 915 → 859. 매핑 근거는 전부 파일 내 근거·원문 코드·카탈로그로 한정(기존 산출물에서 긁은 14,220쌍은 열 대응 오류가 섞여 폐기).</p>
@@ -18655,7 +18751,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-08: 51 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-15: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-15: 16 activities"></div>
 
 										</div>
 
@@ -18686,12 +18782,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-09: 48 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-16: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">목</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-17: 10 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-09-24: 7 activities"></div>
 
@@ -18819,12 +18915,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3223</div>
+										<div class="value">3239</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">215</div>
+										<div class="value">216</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -18843,17 +18939,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1779</span></span>
+									<span class="category-tag">기타<span class="count">1788</span></span>
 
-									<span class="category-tag">연구<span class="count">432</span></span>
+									<span class="category-tag">연구<span class="count">433</span></span>
 
-									<span class="category-tag">자동화<span class="count">329</span></span>
+									<span class="category-tag">자동화<span class="count">330</span></span>
 
-									<span class="category-tag">개발<span class="count">166</span></span>
+									<span class="category-tag">개발<span class="count">168</span></span>
 
-									<span class="category-tag">운영<span class="count">166</span></span>
+									<span class="category-tag">운영<span class="count">167</span></span>
 
-									<span class="category-tag">설계<span class="count">145</span></span>
+									<span class="category-tag">설계<span class="count">147</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -19205,6 +19301,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-15 06:00 KST -->
+	<!-- Last updated: 2026-12-16 06:00 KST -->
 	</body>
 </html>
