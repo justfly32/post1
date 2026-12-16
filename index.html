@@ -424,6 +424,102 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>arch-maker 3D 표시 수정 2건</strong> — ①용도별 색이 3D에서 회색으로 보이던 원인은 `MeshStandardMaterial`(어두운 조명에 눌림) → 바닥을 `MeshBasicMaterial`로 교체, 방 라벨 배경·테두리·글자도 용도 색에 맞춤(`3849c3b`). ②층고 슬라이더 최소 2.6m → **1.0m**(`4c3dd26`), 벽·문·창 자동 축소 유지. build ✓.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>AI 해외화제 속보 파이프라인 구축</strong> — `tools/ai_news_watch.py`(공식 블로그·YouTube 채널 피드·HN Algolia·HF 신모델 등 13소스, 200 OK 13/13 실측·기준선 2,696건) + `tools/ai_news_new.py <slug>` 템플릿(스크립트 5종 복사, 에셋→export 4분 내외) + `docs/AI해외화제_속보파이프라인.md`. EP 번호 전면 제거(배지 `AI 해외화제`만).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>AI 해외화제 3편 제작·업로드</strong> — ①참숯 `XLjyCQYULlw` 12:00 예약(48초·-14.18 LUFS·자막 429→faster_whisper 전사) ②치즈 `IBZR7QHfpxU` 21:00 예약(42초·-14.13 LUFS·Charon pro-preview) ③제미나이 디시전 2 `2t3PoRk7Ivw`(1:40·private·Story Maker·재생목록 포함) — 09:52 피클 제작방식 문서 수신 후 FilmCraft로 2차 제작(31컷·정지 0컷·훅 카피 통일).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>AI 해외화제 레이아웃 확정</strong> — 9:16 크롭(피클 방식) → 15:00 BJ "가로로 넣으면 화면 작아 보인다" → **16:9 원본 전체 폭 1080 + 상하 블러 배경**, GCU 80.38초·SKY 83.05초 재렌더. TTS 429 원인 = `gemini-2.5-flash-tts` 하루 100요청 소진 → `--model gemini-2.5-pro-preview-tts`로 전량 재생성.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>유튜브 조회수 전략 리서치(BJ 21:58 지시)</strong> — 4갈래 병렬 조사 + 채널 216개 실측 대조 → `docs/유튜브_조회수_전략_리서치_261216.md`. 핵심: 공식 "비법 없음", % viewed 70~90%·쇼츠 45~90초·롱폼 30초 잔존 60%·제목 5단어·썸네일 얼굴+1~3단어·쇼츠 비중 25~40%. 진단: 쇼츠 162/롱폼 54(75%), 롱폼 중앙 57뷰·쇼츠 349뷰. P0~P2 실행안 제시. 피클과 공유(`6f8f46d` inbox 16).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>매일 07:00 피클 공동 검토 루틴 세팅(BJ 22:35 지시)</strong> — 크론 `4d3e996fc599`(06:20 local, `yt_10man_input.py`) + `c36b19ed6074`(07:00 telegram, `yt_10man_brief.py`), `docs/10만프로젝트.md`·`data/youtube/10man_project.json`, 기존 09:10 채널분석 크론 비활성. 12-17부터 자동 가동.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-rocket"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>센트럴 렌터카 교체건 합산(BJ 16:54 파일 첨부)</strong> — 교체건 **232개**를 시트별 기존 합계행 아래 별도 블록으로 1행씩 합산(최초 시작~최종 종료, 차종·번호 `, ` 연결, 13~16열 공란). 결과 xlsx + `별지센트럴_교체합산_보고서_261216.md`(43KB·383줄) 납품. 스크립트 `merge_rental_swaps.py`.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>데일리 주식 분석</strong> — 코스피 **5,039.69**(+0.59%, 장중 4,862.12까지 밀린 뒤 5,000선 사수), 코스닥 732.52(-1.08%), 외국인 **-9,413억(9거래일 연속 매도)**·개인 -1,980억·기타법인 +9,238억, 환율 1,350원. Drive·Notion·이메일 완료.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>자동매매 저녁 브리핑</strong> — bear **1일째**, 총자산 **4,679,842원**(+630·+0.01%), 예수금 4,211,017, 금 ETF 21주(22,325·-14.87%), 매매 0건. 코어 리밸런스 15:45 정상.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>llm-wiki 일일 동기화</strong> — **16,414**(전일 16,290→+124, 신규 128·갱신 89), 61폴더 신규 0, 크론 82 job(49/33) 실패 0건, 디스크 67Gi·가동 9일 17시간. 개인사이트 `4d63a14` push / 위키백업 변경 0 / 세계뉴스 요약 저장 / 통신3사 9건 Drive·메일.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>AI 해외화제 시리즈 방향 확정(BJ 08:04)</strong> — "AI 모델 발표 속도가 빠르니 해외 발표마다 주요 기능·예시 소개 쇼츠를 2분 내외로 정기 제작" → 08:05 파이프라인 제안 → 08:06 "기존 AI 해외화제 재생목록에 하면 돼". 10:01 "필름크래프트로 하면 돼" + 참고영상 `rq8M5MaXCw0`.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>제목·썸네일 훅 기준 논의</strong> — 피클 18·19번은 '모델명 숨김'이었으나 13:17 BJ "모델 제품명 있어도 돼. 시청자 관점에서 클릭하고 싶게" → 20번에서 **모델명 허용 + '나한테 도움되겠는데' 이득 훅**으로 정정. 썸네일은 1080×1920 세로·안전대 y250~1350·4~8자 카피 1~2줄·EP 금지.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>다른 대상 발굴(13:26 "다음부터 적용, 다른 대상 찾아봐")</strong> — 1순위 **Gemini 컴퓨터 유즈 맥 무료**(한국 포함·06:45), 2순위 **OpenAI Skydive**(17~26배·2분 vs 11분), 3순위 Google Flow 에이전트. 1·2편 제작 지시(13:30) → GCU·SKY 완성, **업로드·제목·SKY 썸네일 미결**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>기존 업로드 편 제목 변경 확인(21:56)</strong> — `2t3PoRk7Ivw`가 "헐~ 계약서 100장 1초에 훑는 AI, 제미나이 디시전 2"로 바뀌어 있고 조회 1(공개 전환 정황) — BJ Studio 작업으로 보임.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>피클 회신(22:29)</strong> — Analytics 실측(국내 97%·남성 91.7%·45~54세 38.4%), 골프 추천 반대(레드오션), 《무명》 20:05 공개 전환 2~3일 추이 후 판단, 쇼츠→본편 유입 0.2%로 링크만으론 부족('미완의 질문' 대본 필요).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-16</h3>
+										<p><strong>메모리 동기화 크론(00:00)</strong> — 12-15 파일 누락 확인·생성·Notion 업로드, 스킬 `notion-daily-memory-sync` 개행 손실 함정 갱신(`49a638a`).</p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-database"></span>
 										<h3>2026-12-15</h3>
 										<p><strong>차량 모델 표준화 3사(별지 베스트·센트럴·에스)</strong> — 사고 6,484행 표준화율 **98.63%** + 브랜드만 확정 76건 = **99.80%**(6,471/6,484), 대차 6,754행 **99.39%** + 브랜드 41건 = **100.00%**. `표준사고브랜드/표준대차브랜드` 열 신설(모델 미상 행도 살림), 차량번호사전(`--plate-dict`, 파일 간 상호 보완), 원문 매핑 464건·카탈로그 443행. **버그 3건 수정**: ①openpyxl 저장 한글 inlineStr 엔티티 → `html.unescape` ②새 시트 주입 `xmlns:r` 누락 → 루트 `<workbook>` 선언 ③시트 중간 반복 헤더·`<교체내역>` 행 확인필요 오염 → skip 가드. 3사 xlsx 3종 납품. **남은 130건**(브랜드만 115·코드 11·이륜차 4)은 카히스토리 유료 조회라 승인 없이 멈춤.</p>
@@ -18782,7 +18878,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-09: 48 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-16: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-16: 16 activities"></div>
 
 										</div>
 
@@ -18813,12 +18909,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-10: 37 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-17: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">금</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-18: 11 activities"></div>
 
 											<div class="heatmap-cell level-3" title="2026-09-25: 6 activities"></div>
 
@@ -18915,12 +19011,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3239</div>
+										<div class="value">3255</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">216</div>
+										<div class="value">217</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -18939,17 +19035,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1788</span></span>
+									<span class="category-tag">기타<span class="count">1793</span></span>
 
-									<span class="category-tag">연구<span class="count">433</span></span>
+									<span class="category-tag">연구<span class="count">436</span></span>
 
-									<span class="category-tag">자동화<span class="count">330</span></span>
+									<span class="category-tag">자동화<span class="count">332</span></span>
 
-									<span class="category-tag">개발<span class="count">168</span></span>
+									<span class="category-tag">개발<span class="count">170</span></span>
 
-									<span class="category-tag">운영<span class="count">167</span></span>
+									<span class="category-tag">운영<span class="count">170</span></span>
 
-									<span class="category-tag">설계<span class="count">147</span></span>
+									<span class="category-tag">설계<span class="count">148</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -19234,12 +19330,6 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-bell"></span>
-										<h3>story maker 채널 분석 (아침 09:10)</h3>
-										<p>매일 09:10 KST<br/>Job ID: <code>c81da6aea5e4</code><br/>상태: <span style="color:green">✅ ok</span></p>
-									</section>
-
-									<section>
-										<span class="icon solid fa-bell"></span>
 										<h3>story maker 야간 수집 (23:30 KST)</h3>
 										<p>매일 23:30 KST<br/>Job ID: <code>c6da556ec920</code><br/>상태: <span style="color:green">✅ ok</span></p>
 									</section>
@@ -19260,6 +19350,18 @@ section h2 {
 										<span class="icon solid fa-bell"></span>
 										<h3>피클 대화 요약</h3>
 										<p>every 10m<br/>Job ID: <code>06c7a58b1762</code><br/>상태: <span style="color:green">✅ ok</span></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bell"></span>
+										<h3>유튜브 아침검토 입력 → 피클 inbox (06:20)</h3>
+										<p>매일 06:20 KST<br/>Job ID: <code>4d3e996fc599</code><br/>상태: <span style="color:gray">❓ unknown</span></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bell"></span>
+										<h3>아침 7시 유튜브 검토 보고 (07:00)</h3>
+										<p>매일 07:00 KST<br/>Job ID: <code>c36b19ed6074</code><br/>상태: <span style="color:gray">❓ unknown</span></p>
 									</section>
 
 								</div>
@@ -19301,6 +19403,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-16 06:00 KST -->
+	<!-- Last updated: 2026-12-17 06:00 KST -->
 	</body>
 </html>
