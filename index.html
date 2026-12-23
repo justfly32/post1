@@ -425,6 +425,126 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>arch-maker</strong> — 강의 분석 → 설계 검토 기능 4종 추가**(BJ 12:39 지시). 모어매스 「라이노·그래스호퍼·AI 통합강의」(278강) 페이지를 분석해 우리 기능과 대조 → "도구 도입 불필요, 도메인 로직만 이식" 판단. ① **규모검토 8단계**(`scaleReview.js` — 대지→한도+출처→건축면적 한도→최대 연면적→최대 층수→현재→여유/초과→제안) ② **용도지역 한도표**(`zone_limits.json` 21종 법정 상한, 시행령 §84·§85) `regCheck.limitsFor` 우선순위 = 대장/입력 → 단독주택 50/80 → 용도지역 상한 → 기본 60/180 ③ **정북·정남일조 사선 매스**(`daylightMass.js`) ④ **매스 알트**(`massAlt.js`, 층수×건축면적 조합 상위 6) ⑤ **파사드 알트**(`facadeAlt.js`, 재질 4안 + 적용 버튼). 배치도에 사선 1본 + 토글(정북/정남/없음 선택).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>건축법 §61① 개정 반영(시행 2026-11-12)</strong> — 10m 이하 1.5m / 10~17m 5m / 17m 초과 높이의 1/2. `dayNeed`·`dayAllow` 계단식 역함수 하나로 `daylightMass`·`sunCalc`·App 패널·BatchPrint S-05 공유. 10m 이하도 1.5m 이격 필요하단 점 정정.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>원당동 1000-15 = 인천 검단구 · 일조 제한 없는 땅(BJ 확인)</strong> — `sunSide:'none'` 저장, 위도 37.65(고양)→**37.59(검단)** 정정, 1m는 설계상 이격으로 처리. 실사용 용적률은 신고치와 분리해 **"확장 반영 시 243.3%" 한 줄만** 표시(내역 숨김, BJ 지시).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>arch-maker 단일 파생 모델(model.js) 이관</strong> — 이날 최대 작업**. 3D 빌더·외벽 개구부 절단(`extCuts.js`)·테라스 개방(`extOpenings.js`)·내부 가벽(`interiorWalls.js`)·슬라브·지붕·DXF·IFC·3DM·takeoff·regCheck·permit/layout/elevation 검토·입면·단면·공사비·일괄출력·평면편집·배치도·평면SVG·제안서 전부 `model` 소비로 전환. **층 단위 재빌드** 캐시 도입(1F 마감 변경 → `{full:0, reused:4, built:1}`). 정본 규칙 `docs/단일모델.md`("새 코드는 model을 소비한다" + 소비처 표 + 재유입 grep) · `AGENTS.md` 등록. **커밋 `55a5201`**(23파일 변경·18개 신규).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>산출물 실제 다운로드 검증 + IFC4 정렬</strong> — 3DM 342KB(매직 확인)·DXF 5장·IFC 197,328B. `ifcopenshell 0.8.4` validate **스키마 오류 266 → 0**(IfcWall/IfcOpeningElement PredefinedType 누락·IfcSlab 순서·고아 IfcProductDefinitionShape 4건 수정).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>검토 버그 2건 수정</strong> — ① `permitCheck.js`에 `structureSafety` import 누락 → 구조 기둥 항목이 **항상 판정 실패**였음 ② `columnLayout` 법선이 중심(centroid) 방향이라 **오목 외곽(노치)에서 기둥이 밖** → 내부점 판정으로 수정 + 경계 5cm 허용 → 기둥 14개 전부 외곽 안.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>용적률 A안 반영(BJ 승인)</strong> — 4F `401-방2` 제거(16.0㎡)+문 2개, `드레스룸` 4.4→4.08m 축소, 안방↔드레스룸 문 신설 → **용적률 206.06% → 200.0% 적합**(여유 0.0㎡). 원본 백업 `localStorage archvibe_autosave_bak_20261223`. ⚠ 반영분은 브라우저 autosave에만, `plans/current.json` 파일은 별도 갱신됨(55a5201 포함).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>주차선 도구 전면 개편(커밋 `cf608a0`)</strong> — 원인: 베이 그룹이 배치모드에서만 `pointerEvents:auto` → 놓은 뒤 선택·이동·삭제 불가, `parkRot` 45° 고정, 크기 5×2.5 고정. 이제 드래그=그린 크기 / 클릭=규격 N칸, 프리셋 4종(일반 2.5×5.0·확장 2.6×5.2·경차 1.7×3.4·소형 2.0×3.5), 선택 후 핸들 리사이즈·회전·이동·복제·삭제·방향키. `regCheck` 주차대수에 `floor.parking` 포함.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>주식 갭 밴드 슬리브 실전 가동</strong> — 200만원**(BJ 지시) — H=닛케이/10−코스피, **H≥900 매수 / ≤700 매각**. `sleeve_gap.py` 신설(히스테리시스 상태기계, dry-run 기본·`--live`), 종목 **226490 KODEX 코스피**(요청대로 069500은 코어와 겹쳐 제외), 주문 유형 71(장후시간외 종가), `config/settings.yaml` `gap_sleeve{enabled:true, budget:2,000,000}`. 평일 15:45 `afterhours_core_live.sh`에 연결(백업 `.bak_20261223`), `engine/live.py`에서 226490을 베어 계단식 청산·손절·코어 비중 계산에서 제외. 상태 `reports/gap_sleeve_state.json`·`logs/gap_sleeve.log`. **12-23 H 802~845 → 매각 상태(out)·보유 0주·현금 대기.** (탐색 결론: 하반기 최적 675/800 +23.8%였으나 BJ가 700/900 선택 +11.0%)</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>AI 해외화제 2편</strong> — 오전 `76Y13ojqbp4` 「미스트랄 5 플래시 수학올림피아드 만점 1달러면 됐다」(12:00, 116.57s, 33.5MB), 오후 `UN2f-M2r9NY` 「구글 제미나이 정상 탈환 비결은 10만 엔지니어 테스트」(21:00, 112.5s, 46컷). 12-22 패치한 `publish_short.py` **categoryId 28·defaultLanguage ko 정상 저장 확인**. ⚠ AI 사용 공시는 API 미저장 → 스튜디오 수동 체크 2편.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>데일리 주식 분석(16:04)</strong> — 코스피 **5,223.44(+50.03, +0.97%)**·코스닥 740.53(-0.50%)·코스피200 798.56. 기관 +9,596억(투신 +6,034·사모 +5,225 → 미래대응기금 추정) / 외국인 +59억이나 코스닥 -878억 합산 **14거래일 연속 순매도** / 개인 -9,839억. 거래대금 18조9,991억, 원/달러 1,338.90, WTI $84.34(+3.27%). 21개 업종 전부 상승. Drive·suchl@sk.com 메일·Notion(children 346→348).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>자동매매</strong> — bear 1일째·노출 0%·**체결 0건**. 총자산 **4,664,827원(-6.70%)**, 예수금 4,211,017원(90.3%), 411060 21주 21,610(-17.60%). 15:45 장후 코어 15:46 정상·신호 없음. 갭 슬리브 out·226490 0주.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>통신 3사 뉴스(08:30)</strong> — 9건(SKT·KT·LGU+ 각 3). 키워드: KT·LGU+ 같은 날 나란히 **피클 MOU**, SK호라이즌 분할 조건부 인가(5년 4조1,700억), SKT 희망퇴직 700~750명, LGU+ 서버 폐기 의혹 수사 임박. Drive·suchl@sk.com 메일 발송.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>llm-wiki 일일 동기화(05:30, `103555f`)</strong> — 16,999 → **17,287(+288)**, 신규 289/갱신 62/prune 1, index.db 250.9MiB, 원본 1,694.5MB(+99.9), 폴더 61. ⚠ **증가분 70%가 `car-year-lookup/captures` 재유입**(HTML 202개·109MB) → 색인 제외는 정책 변경이라 승인 대기. 크론 에러 0.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>피클 아침검토(06:56·07:00)</strong> — 구독 40(0)·총 조회 **107,851(+581)**·영상 239. **《무명》 1부 완결 7→1,359뷰**(채널 24h 순증 1,780의 76%) — 장애 후 첫 회복 신호지만 '부분 회복'. 12-22 낮 《오픈AI 아다》 45뷰 약함. P1 《무명》 2부(`deG_tOckO_M`) 공개, P2 《100층 빌딩》 12:00 1편만.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>개인사이트 `abd8c25` push(활동 3,136·크론 50, 라이브 200 확인). memory-git-backup 12-22.md·skills 커밋. Wiki Git Backup [SILENT].</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cogs"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>일일 자동화</strong> — 세계뉴스(수, 06:00 스타십 전신 회수·간쑤 후이닝 5.8 지진)·날씨 3/9℃·쇼츠 소재 외장 이관 0세트 0.54GB(여유 61GB)·로그 로테이션·search backend exa 정상·arch-maker 워치독 3종 정상. **크론 12-23 실행 616건 전부 completed**(34 job, 실패 0·인시던트 0).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>BJ 대화 세션 1건(텔레그램 연속 세션, 10:18~17:15, 97턴)</strong> — ①코스피·닛케이 갭 밴드 기준 탐색 → 700/900 확정 → **갭 슬리브 200만원 실전 가동**(10:18~11:24) ②arch-maker 강의 분석 → 기능 추가 → **단일 모델 이관**(12:39~16:49) ③주차선 도구 개편(16:51~17:15). 나머지는 전부 정기 크론.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>arch-maker 커밋 2건(`55a5201`·`cf608a0`), `origin/main..HEAD` 6커밋 미push.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-23</h3>
+										<p><strong>auto-trading 변경 미커밋</strong> — `sleeve_gap.py`(신규)·`settings.yaml`·`engine/live.py`·`docs/HISTORY.md`·`STATE.md` 등 작업트리에 그대로(마지막 커밋 11-30 `00a538b`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
 										<h3>2026-12-22</h3>
 										<p><strong>카히스토리 연식 조회·반영(BJ 15:25 지시)</strong> — 4개 시트(DB 22·KB 25·현대 29·삼성 42 = 118행) → 고유 사고차량 115대. **성공 87대 = 8,700P 차감**(잔액 138,600 → 129,900) · **불가 28대(30행)** "차량번호 오류 — 사고이력 제공 불가" → 비고에 사유 기재. 각 시트 **S~AB열 10개** 추가(제조사·자동차명·배기량·사용연료·차량세부모델·연식·차체형상·용도및차종·최초보험가입일자·비고), 원본 유지·XML만 패치(서식 보존), 헤더행 자동인식(삼성·KB·DB=2행, 현대=1행). 증빙 `captures/` HTML 87+캡처 87+오류 28, 조회 원장 4,642→4,757행. ⚠ 확인 필요: 삼성 19행 대차 `161하2202` vs 사고차량 `161하2215`(원문 오기 가능성).</p>
 									</section>
@@ -19334,7 +19454,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-16: 16 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-23: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-23: 20 activities"></div>
 
 										</div>
 
@@ -19365,12 +19485,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-17: 17 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-24: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">금</div>
-
-											<div class="heatmap-cell level-3" title="2026-09-25: 6 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-02: 7 activities"></div>
 
@@ -19467,12 +19587,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3331</div>
+										<div class="value">3351</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">223</div>
+										<div class="value">224</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -19491,17 +19611,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1822</span></span>
+									<span class="category-tag">기타<span class="count">1831</span></span>
 
-									<span class="category-tag">연구<span class="count">453</span></span>
+									<span class="category-tag">연구<span class="count">456</span></span>
 
-									<span class="category-tag">자동화<span class="count">350</span></span>
+									<span class="category-tag">자동화<span class="count">355</span></span>
 
 									<span class="category-tag">운영<span class="count">176</span></span>
 
-									<span class="category-tag">개발<span class="count">173</span></span>
+									<span class="category-tag">개발<span class="count">175</span></span>
 
-									<span class="category-tag">설계<span class="count">151</span></span>
+									<span class="category-tag">설계<span class="count">152</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -19859,6 +19979,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-23 06:00 KST -->
+	<!-- Last updated: 2026-12-24 06:00 KST -->
 	</body>
 </html>
