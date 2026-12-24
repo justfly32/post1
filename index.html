@@ -424,6 +424,120 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-cogs"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>arch-maker 3D 대개조</strong> — 하루 종일(09:34~21:12), 커밋 42개·push 완료(`b536d10`)**. BJ 지시: "3D 부분이 약하다, 라이노·그라스하퍼·스케치업을 기획해보자". 모어매스 3D 강의 + 유튜브 1편 참고 → `docs/3D_개선_기획.md` 작성. 진단(실측): 씬 메쉬 1,449·삼각형 19,354·재질 251 / 3D 편집 0·하늘 환경광 없음·수직 클립 없음·glTF 없음·부재 정보 없음.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>P0 재질 공유(`1c271af`)</strong> — 동일 외형 재질 병합 **251 → 49종**(건물 238→37, disposed 202) · 문짝 49→1. **P1 품질(`5afa625`·`7244ef6`·`e6630a1`)** — 하늘 IBL·하늘 배경 일반 뷰 상시 · 안개 제거 · GTAOPass(AO) · 유리 하늘그라데이션 텍스처 opacity .55·clearcoat 1 · 벽돌 범프·MSAA · **그림자 프러스텀 자동 fit**(바운딩 스피어 ±15.9, target 건물 중심).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>P2 세로 단면(`db5c2ce`·`f1a798e`)</strong> — 4방위 클립 슬라이더 + **CPU 기하 단면 캡**(벽 BoxGeometry AABB 교차·삼각팬 / 슬라브 footprint∩절단선 0.22m 밴드, `#c2a884`). ⚠ 스텐실(IncrementWrap/DecrementWrap) 방식은 앱 파이프라인에서 쓰기 0으로 나와 **되돌림**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>P3 3D 직접조작(`90e0369`)</strong> — SketchUp 대응: 클릭 선택(높이별 레이캐스트 후보→실 포함 첫 히트)·모서리 4핸들·회전핸들·드래그 이동/크기(반대모서리 고정)/회전·수치입력 HUD(W·D·X·Z·R)·Ctrl+Z·Esc. 반영은 `schema.rooms[idx]`만 수정. **P4 설계 탐색기(`2b7d295`)** — 층고Δ·외벽·지붕 파라메트릭 슬라이더 + A/B 스냅샷(GH-lite). **P5(`3663230`·`e8f4f83`)** — glTF 3.19MB·OBJ 4.93MB(v 60,600/f 16,400) 실제 다운로드 검증 · 일조 타임랩스 MP4.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>P6 BIM 정보(`54e6760`·`1cd0d5e`·`c032ad1`·`dd8c518`)</strong> — 3D 클릭 → 부재 카드(IFC 분류·마감·치수·면적·체적) + **BOQ 금액 연계**(외벽 EXT-004 6,332만·INS-001 2,533만) + 분류색 토글(원재질 `userData.__cmOrig` 복원) + 배수 검토핀(`drainCheck` shift/stack/pierce) + **🧍 1인칭 walkthrough**.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>1인칭 워크스루 완성</strong> — 1F→5F·전 층 실보행** — 스폰을 밀폐 실 중심으로 · Pointer Lock 마우스 시선 · 클릭 이동(3단계 타깃) · **0.15m 격자 A\* 내비**(방 사각형+문 포털 BFS는 복도·틈새에서 끊겨 교체) · 문·개구부 통과 · 계단 1런/참/2런 램프 + 층 전환(HUD `3F · 3F-계단실`) · Q=한 층 내림 · **계단 이탈 낙하 차단**(`ba4a15a` stairLast) · **1F 대지만 걷기**(`66438bd` lotPoly) · 단층 선택 시 그 층 고정(`f40c19e`). 도달 **54/56 방**(실패=EV 2대뿐).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>도면 데이터 보완</strong> — fixture `계단실=stairs`·`EV=elevator` · **문 5개 신설**(1F 상가↔계단실·계단실↔화장실, 2F 계단실↔복도·복도↔202안방·201안방↔다용도실) · **4F 안방↔드레스룸 문 복원**(`7c235aa`, 파일본에서 누락돼 벽이 통짜였음) · **창호 표준 스냅 10건**(문 4·창 6, `b536d10`, 백업 후) → 비표준 2건(1F 6.0×1.0·3F 4.0×1.2 대형 리본)만 유지.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>실내 인테리어</strong> — 가구 확장(`f3bd0b6`: 소파·TV장·식탁·옷장·세면대·변기·냉장고·세탁기 등) → **세련화 패스(`f660dd4`)** 레이어드 디테일 + 팔레트(오크·월넛·크림·린넨·세이지·테라코타) → **침대 한국 표준 규격(`7224ab8`)** 싱글1000·슈퍼싱글1100·더블1400·퀸1500·킹1600×2000, 방 크기별 자동 하향. 범례 색을 평면도와 통일(`src/utils/roomColors.js` 단일출처, `0e99ee1`) · 대지지표 숨기기(`f40c19e`) · **테라스는 유리로 막지 말 것**(`060d97a` `open:true`로 프레임·유리 제거, 난간만).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>도면 시트 자동생성(`d8c9068`)</strong> — `tools/make_sheet.py` → A3 가로 1:100 **5장 SVG/PDF/PNG + `도면시트_전체.pdf`**: 용도색·실명·면적·벽 두께·문 스윙 아크·창 이중선·치수선(건물 외곽 15.78×12.28)·북쪽 화살표·범례 9색·실 일람표·표제란. **IFC 외부 검증**: IfcOpenShell 0.8.4 validate **위반 0**, 층 5·제품(IfcWall 176·Door 50·Window 35·Opening 89·Slab 6)·지오메트리 356·z −0.22~15.80m. **창호 표준 패밀리** `openings_standard.json`(문 16·창 정비 후 58종)+`openingsStandard.js`+`openings_audit.py`.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>비전 판독 우회 도구</strong> — `vision_analyze` 503·Gemini 429 지속 → OpenRouter `deepseek/deepseek-v4.1-flash`(이미지 입력, ~$0.0003/회)로 스크린샷 판독, `~/.hermes/tools/vlook.py` 영구 보관. 이날 8회+ 판독(유리 6/10→8/10·단면 캡·시트 검토).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>연세대 2027 수시 1차 추합 분석(BJ 09:34, 네이버 블로그 링크)</strong> — 발표 12/23 20:00 → **12/24 00:00**(서버 지연). 인문 457명(50.2%, +29·+3.2%p) / 자연 493명(47.9%, −13, 논술 모집 234→187). 최종 추합 추정 인문 780~930·자연 910~1,070.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>AI 해외화제 2편</strong> — 오전 `1dH4ckF85U4` 「클로드 5.6 JSON 틀려도 과금한다」(12:00 예약, 91.17s, 48컷, title_rule ok, 제목 변경 후) · 오후 `mWUInSYX1eY` 「엔비디아 40억 AI, 층 4번 돌려 350억 이겼다」(Dory 2.0 4B, 21:00, 107.7s). title_rule.py v2·썸네일 문구·규격 전부 통과.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-chart-line"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>데일리 주식(16:06)</strong> — 코스피 **5,246.43(+22.99, +0.44%)**·코스닥 737.23(−0.45%)·코스피200 803.61 · 기관 **+1조5,442억** / 개인 −1조1,824억 / 외국인 **−3,930억**(전일 +59억에서 하루 만에 매도 복귀). 거래대금 17조4,845억(−8%). 제논 +185.63%(상장 첫날)·루닛 −24.22%. **12/25 성탄절 휴장**. Drive·메일·Notion(348→350).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>자동매매</strong> — bear 1일·노출 0%. 총자산 **4,671,257원(-6.58%, +6,850)**. **갭 슬리브 실제 매수: 226490 36주 @54,345(약 195.6만원, H +799.2)** → 예수금 4,211,017→**2,254,517(48.3%)**. 411060 21주 21,920(-16.42%). 내일(다음 거래일 12/28) 411060 8주 매도 계획(dry-run).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>llm-wiki 동기화(05:33)</strong> — 17,287 → **17,322(+35)** · 신규 75/갱신 82/prune 40 · 원본 1,714.6MB · index 251.9MiB · **크론 에러 0**(24h 집계 0 + 36h 교차 312파일 실패 0) · captures 232행(진정).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>피클 아침검토(06:20~07:04)</strong> — 구독 42(+2)·총 조회 **110,422**(+2,571)·공개 240. **《무명》 1부(`U_wWOyI3b88`) 2,921뷰(+1,562) 채널 역대 1위**(폴더블 아이폰 2,035 넘어섬, 10만의 2.9%) · 2부(`YspwoctIifU`) 25뷰(파도 안 넘어옴) · 24h 순증의 78.5%가 1부 한 편. outbox 검토 문서 회신.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cogs"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>일일 자동화</strong> — 개인사이트 `f0f5cf0` push(활동 3,156·크론 50) · Wiki Git Backup 변경 0(⚠ `~/.ssh/id_ed25519_meituan` 없어 `id_ed25519` 폴백) · memory-git-backup · 날씨 1/5℃ · 기술뉴스 10건(Geek/HN, 메일 발송) · 쇼츠 외장 이관 0세트 0.12GB(여유 66GB) · SSD 영상 정리·로그 로테이션·인기급상승(DB 2,986)·search backend exa 정상 · arch-maker 워치독 정상. **크론 616건 전부 completed**(34 job, 실패 0).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>BJ 대화 세션 1건(텔레그램 연속 세션, 09:34~21:12, 73개 메시지·2,332턴)</strong> — 전부 arch-maker 3D 개선: ①3D 기획(09:34~11:25) ②P0~P6 구현·커밋(11:25~14:40) ③1인칭 walkthrough·전 층 보행·인테리어(14:41~19:13) ④push(19:17) ⑤성숙도 진단·IFC 외부검증·도면시트·창호 표준(20:36~21:12). 기존 44커밋 + 오늘 42커밋 전부 origin/main 반영.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-24</h3>
+										<p><strong>작업 규칙: "직접 화면 확인했나" 질문 → 비전 판독 루프 도입 · BJ가 1인칭으로 전 층·방을 직접 걸어보라 지시 → 자동 보행 투어 스크립트로 52/56→54/56 검증.</strong></p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-flask"></span>
 										<h3>2026-12-23</h3>
 										<p><strong>arch-maker</strong> — 강의 분석 → 설계 검토 기능 4종 추가**(BJ 12:39 지시). 모어매스 「라이노·그래스호퍼·AI 통합강의」(278강) 페이지를 분석해 우리 기능과 대조 → "도구 도입 불필요, 도메인 로직만 이식" 판단. ① **규모검토 8단계**(`scaleReview.js` — 대지→한도+출처→건축면적 한도→최대 연면적→최대 층수→현재→여유/초과→제안) ② **용도지역 한도표**(`zone_limits.json` 21종 법정 상한, 시행령 §84·§85) `regCheck.limitsFor` 우선순위 = 대장/입력 → 단독주택 50/80 → 용도지역 상한 → 기본 60/180 ③ **정북·정남일조 사선 매스**(`daylightMass.js`) ④ **매스 알트**(`massAlt.js`, 층수×건축면적 조합 상위 6) ⑤ **파사드 알트**(`facadeAlt.js`, 재질 4안 + 적용 버튼). 배치도에 사선 1본 + 토글(정북/정남/없음 선택).</p>
@@ -19485,7 +19599,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-17: 17 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-24: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-24: 19 activities"></div>
 
 										</div>
 
@@ -19516,12 +19630,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-18: 16 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-25: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">토</div>
-
-											<div class="heatmap-cell level-3" title="2026-09-26: 6 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-03: 13 activities"></div>
 
@@ -19587,17 +19701,17 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3351</div>
+										<div class="value">3370</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">224</div>
+										<div class="value">225</div>
 										<div class="label">활동 일수</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">6.0</div>
+										<div class="value">6.1</div>
 										<div class="label">일 평균</div>
 									</div>
 
@@ -19611,17 +19725,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1831</span></span>
+									<span class="category-tag">기타<span class="count">1841</span></span>
 
-									<span class="category-tag">연구<span class="count">456</span></span>
+									<span class="category-tag">연구<span class="count">457</span></span>
 
-									<span class="category-tag">자동화<span class="count">355</span></span>
+									<span class="category-tag">자동화<span class="count">357</span></span>
 
-									<span class="category-tag">운영<span class="count">176</span></span>
+									<span class="category-tag">개발<span class="count">178</span></span>
 
-									<span class="category-tag">개발<span class="count">175</span></span>
+									<span class="category-tag">운영<span class="count">177</span></span>
 
-									<span class="category-tag">설계<span class="count">152</span></span>
+									<span class="category-tag">설계<span class="count">154</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -19979,6 +20093,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-24 06:00 KST -->
+	<!-- Last updated: 2026-12-25 06:00 KST -->
 	</body>
 </html>
