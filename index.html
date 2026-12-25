@@ -424,6 +424,84 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>arch-maker</strong> — 삼관점(CAD 도면·3D 직접편집·BIM 물량) 대개조 하루 종일(08:04~23:39), 커밋 66개·전부 push(`fda3c2f` = origin/main)**. BJ 지시: "도면은 캐드처럼, 3D는 스케치업·라이노처럼, 물량은 BIM처럼 해주는 프로그램이어야 해" → "3D는 직접 구현을 다 안 해도 2D 기반으로 기본을 다 보여주고 바꾸고 싶은 걸 쉽게 바꿀 수 있게" → "나머지 할 수 있는 거 해보자. 도면 3d bim까지 이걸로 다하게 해보자".</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>PS·배수 정리 → 설비 검토 `ok`(09:10~10:46)</strong> — PS-1~9 확정(`schema.psShafts`): PS-1 (7.85,1.55) 2F 201-욕실1 내부 전용(원안 폭 유지) · PS-2~4 샤프트 2실 공용 · PS-5~9 단독. `shopCeiling` 9건(상가 천장 은폐+점검구 450×450) 확정 → `drainCheck` **ok**(actions 0·PS 9·resolvedByPs 10). `shift` 천장 350mm 이내는 `ok-shift`로 분리(조치 11→8→5→0). 시트에 PS 박스·라벨 표기.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>원안 복원(10:45, `840a7ef`)</strong> — 12-23 A안(401-방2 제거·드레스룸 축소)이 `public/mcp_plan.json`에 미반영이라 파일 로드 시 용적률 206%로 되돌아가 있던 것 발견 → 파일에 A안 재적용(199.9%)했더니 BJ "**원래 있던 디자인 바꾸면 안돼. 실무에서 확인한건데**" → 전부 원복(4F 방14·문15·창10, 3F 301-방3·다용도실1 폭 복구), 시트·IFC 원안 재생성(Wall 176·Door 50·Win 35·Opening 89). 용적률은 "**앱 자체 산정 참고치**"로만 표기(검토 패널 안내문, 기준점검 ✗→△).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>삼관점 검토 문서 `docs/삼관점_검토_CAD_3D_BIM.md`(10:53, `68ff62c`)</strong> — 코드 실측: 도면 CAD 70%대(TRIM·OFFSET·MIRROR·치수·레이어 12종 있음 / 뷰포트·블록·해치·레이어 색 없음) · 3D 20%대(**직접 모델링 0**·스냅 0·패밀리 0) · 물량 BIM 50%대(IFC에 Space·Pset·Qto 없음). P0/P1/P2 로드맵 수립. 같은 커밋에 입면 검토 수정(orphan 33→0, 난간 미입력 처리) → 입면 ✓.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>P0 물량 BIM 완료(13:34, `9d0eb8e`)</strong> — IFC4에 **IfcSpace 56실**(폴리곤 압출·층 집합) · **PropertySet 326** · Qto 물량 · validate 0 · 물량표 CSV/XLSX **326행** · 개구부 차감.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>P1 도면 CAD(~80%)</strong> — 입면 4면+단면 자동 시트(`make_elev.py` `9848e20`, v2 외곽 폴리곤 7점 정투영 `fd84b38`) → A3 시트 **10장** 병합 PDF · 사선 외벽 개구부 `rot` 도(度) 확장(`8e105b1`) + 사선벽 표준창 3개(2F다목적·3F301방1·4F욕실2, `5dc63b3`) · 메모 주석 편집·시트 인쇄 왕복(`ffcee51`) · 레이어 색·잠금(`b373f33`) · 선종 5·선두께 6·HATCH 4(`e6ef96b`) · 도면공간(A3 1:100) 미리보기(`31d003e`) · CAD 치수 스타일 패널(`8fe9c24`) · 사용자 블록 정의·삽입(`6ed5acd`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>P2 3D "기본은 다 보여주고 쉽게 바꾸기" 완료(10:59~17:55, §74~§96)</strong> — 3D 클릭 편집: 창·문 폭/높이/창턱·표준규격 맞춤(`52c255b`·`cd36639`), 지붕 형태·마감(`330380b`), 내부문(`cd36639`), 층고·내벽/외벽 두께(`9e9919b`), 실 용도·이름·바닥재(`ce6049a`). 층 전환 칩(`e703481`) · 기즈모: 문·창 벽 따라 이동(`9ad4b37`)·창턱(`e240f73`)·폭/높이(`12e866b`), 가구 세트 이동·회전(`7611102`), 가구 조각 이동·회전·스케일(`2d27b2c`)·높이(`54b4f6b`), 방 모서리·벽면 핸들 + **벽 push/pull**(`2deafd1`) · 창호 사용자 패밀리 저장·적용·배치+고스트 미리보기(`1e0256d`·`95b9ec8`·`76841dc`) · 참고 모델 가져오기 GLB→OBJ·STL·PLY·DAE(`fc52022`·`c223394`) · 재질: 방 바닥·벽 구간별 override(`30f478e`)·가구 조각 색/프리셋 12종(`783b698`·`976f66f`)·내역 패널(`102a747`) · 3D 메모 태그(HTML 라벨, GTAO 아티팩트 회피 `3bfa1b5`) · 소품 프리팹 테이블·의자·화분·진열대(`dc712a6`) · **정밀 스냅 4종**(개구부 `7075678`·표준 규격 `f1eef7e`·가구 `0d3f2a8`·방 모서리 `b791825`) · 상가·증축상가 가구 living→`cafe_counter`(책장 5대 제거 `0fd836a`·`b7510d3`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>변경 비교→리비전 이력(17:19~23:16)</strong> — 📌 변경 비교 7지표+물량 diff(`73d0e49`) → 다중 리비전 최대 8개(`a2feb0c`) → 리비전 간 비교(`99ab686`) · **마감·재질 롤업 ①~⑦ + CSV**(`80d21a1`·`19bafed`·`fda3c2f`: 공종 금액 합계 982,938,061원=직접비 · 바닥 마감별 면적 · 창호 34규격 · 벽/가구 override · fixture 46실 · 분류 AM-*·LOD 참고) · **IFC 대조(요약 역수입)**(`0ccc5fb`: Space 56·Wall 176 일치, 변조 파일 검출).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>auto-trading 갭 슬리브 오매수 사고(07:30 보고 → 07:58 BJ "A로 하자")</strong> — 12-24 226490 **36주 ≈195.6만원 LIVE 매수**(주문 3775287, 평단 54,345, 예수금 4,211,017→2,254,517). 원인: `gap_state()`가 매 실행마다 800일 이력 전체를 `in`에서 재스윕해 직전 상태를 이어받지 않음(H 799.2는 밴드 안). 부수결함: 로그 "H +799 ≥ 900" 거짓·`held_qty` 0 기록·"모의 체결" 하드코딩·로그 2중 기록. 수정 `95f623c`(상태 지속·하루 1주문 가드·flock·주문 후 보유 재조회·메시지 분기) → BJ A안 승인으로 `89d6434` enabled 복원, 상태 `out`·36주 보유(매도 대기). 상세 `docs/ops-runbook.md §11`.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-cloud-upload-alt"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>일일 자동화</strong> — 개인사이트 `7576dae` push(활동 3,175·크론 50) · llm-wiki 17,322→**17,390(+68)**(신규 73·갱신 60·prune 5·원본 1,716.5MB·크론 에러 0) · 세계뉴스(미국 겨울 폭풍 3,300편 지연·텍사스 창고 붕괴 3명 사망·트럼프 농업법안 서명) · 통신 3사 9건(SKT 에이닷올 반발·KT AX 재편·LGU+ 피클 MOU) · 데일리 주식(성탄절 휴장, 뉴욕 3대지수↑ 반도체↓) · 로또 1256회 예측 5세트 · **AI 해외화제 2편**: 오전 `XpJFOVrk7Do` "엔비디아 이제 프런티어 AI 모델 회사 선언"(12:00 예약, 106.9s, title_rule ok) · 오후 `I7-ATV2QJsg` "오픈AI 코드덱스 MIDI 작곡 금지 하루 만에 풀렸다"(21:00, 116.17s, −14.5 LUFS) · 쇼츠 외장 이관 0세트 0.09GB(여유 64GB) · Wiki Git Backup 변경 0(SSH 키 폴백) · search backend exa 정상. **크론 616건 전부 completed**(35 job, 실패 0).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>BJ 대화 세션 1건(텔레그램 연속 세션, 07:30~23:39, 1,583 assistant 메시지)</strong> — 전부 arch-maker + 오전 auto-trading 사고. BJ 발화 대부분 "go"·"추천대로" → 헤르가 제안→구현→화면 비전 판독→커밋·push 반복. BJ 실질 지시 9건: A안(오매수 청산) · 원안 보존 · 삼관점 기준 · 3D 2D기반 쉬운 편집 · 사선벽 창문 · "너가 직접 보면서 개선해 나가야 해" · "화면 보면서 잘해" · "도면 3d bim까지 다하게".</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>커밋: arch-maker 66개(§44~§105) · auto-trading 2개(95f623c·89d6434). 양쪽 워킹트리 클린, origin/main 동기화.</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-25</h3>
+										<p><strong>작업 리듬: 기능 1개 → 실화면 비전 판독(`~/.hermes/tools/vlook.py`) → errs 0 → `docs §n` 기록 → push.</strong></p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-cogs"></span>
 										<h3>2026-12-24</h3>
 										<p><strong>arch-maker 3D 대개조</strong> — 하루 종일(09:34~21:12), 커밋 42개·push 완료(`b536d10`)**. BJ 지시: "3D 부분이 약하다, 라이노·그라스하퍼·스케치업을 기획해보자". 모어매스 3D 강의 + 유튜브 1편 참고 → `docs/3D_개선_기획.md` 작성. 진단(실측): 씬 메쉬 1,449·삼각형 19,354·재질 251 / 3D 편집 0·하늘 환경광 없음·수직 클립 없음·glTF 없음·부재 정보 없음.</p>
@@ -19630,7 +19708,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-18: 16 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-25: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-25: 13 activities"></div>
 
 										</div>
 
@@ -19661,12 +19739,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-19: 7 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-26: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">일</div>
-
-											<div class="heatmap-cell level-3" title="2026-09-27: 6 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-04: 8 activities"></div>
 
@@ -19701,12 +19779,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3370</div>
+										<div class="value">3383</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">225</div>
+										<div class="value">226</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -19725,17 +19803,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1841</span></span>
+									<span class="category-tag">기타<span class="count">1847</span></span>
 
 									<span class="category-tag">연구<span class="count">457</span></span>
 
-									<span class="category-tag">자동화<span class="count">357</span></span>
+									<span class="category-tag">자동화<span class="count">359</span></span>
 
-									<span class="category-tag">개발<span class="count">178</span></span>
+									<span class="category-tag">개발<span class="count">182</span></span>
 
 									<span class="category-tag">운영<span class="count">177</span></span>
 
-									<span class="category-tag">설계<span class="count">154</span></span>
+									<span class="category-tag">설계<span class="count">155</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -20093,6 +20171,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-25 06:00 KST -->
+	<!-- Last updated: 2026-12-26 06:00 KST -->
 	</body>
 </html>
