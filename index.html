@@ -424,6 +424,72 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>arch-maker</strong> — 커밋 50개 전부 push, HEAD `d03ee41`, 워킹트리 클린, docs §167~§216.** BJ 지시: "도면 3D 스케치업 BIM까지 — 도면 불러오거나 평면도 넣으면 끝까지 나오게" → 개선 순서를 정하고 `go` 연타로 하루 종일 기능 추가.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>새벽(00:00~06:23)</strong> — 가구 선택 후 이동 화살표/`←→↑↓` 버튼·크기±·삭제·숨김복원 + 문 앞 가구 자동 회피(전층 0건) + 1인칭 순회 점검(`5f5e6ef`) · 테라스 난간 앞 파라펫 벽 제거(`2a67b21`, 1차 수정의 1.1m 벽이 원인) · 4F 테라스·방2 겹침 경계 벽 복원(`09cbd01`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>오후 1~5순위(14:41~15:33)</strong> — ① 도면→끝까지 원클릭 파이프라인(`fc24675`) ② 레이어 자동 분류(`d31f567`) + 인식 결과 검수 UI·방 0개 가드(`8d39dde`) ③ BIM·물량 정밀도: 문·창 호스트 벽 메타·Qto(`68ae6ed`) ④ 3D 직접 편집: 벽 두께/층고·슬라브 즉시 변경(`77c5451`) · 벽에 문·창 바로 추가(`788ebff`) · 개구부 복제(`72a3dff`) ⑤ 자동 품질검사 QA 패널(`e2e0113`) · PDF 원클릭 E2E + 3D 카메라 자동 맞춤(`20de5f3`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-database"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>외부 참고 검토(16:01~16:36)</strong> — BJ가 GitHub 2건 지정(solidcraft, cadcraft) → CadCraft 조직 22저장소 중 코드 정독 10~15% 보고 `docs/참고검토_CadCraft조직_전체.md`(`05fdd3c`) · BimCraft `door-clear`·`clash` 반입(Apache-2.0, `baafae6`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>저녁 편집 엔진 정리(17:00~23:00)</strong> — BJ "하나의 편집 엔진 위에 2D·3D·물량이 올라가는 구조" → 3D 스냅·줄자 `sceneInfer`(`d03e0a1`,`946a2bd`) · 내벽 편집 솔버(`5b9b3fb`)·BimCraft 조인 스타일(`9c8d7e4`)·공통 명령 계층(`4c53a44`)·2D 드래그 스냅(`a6d4ad5`)·연장/자르기(`0f46249`)·T/X 접합 배지(`60f8f30`)·벽 그래프 분할·재결합(`8b6a958`)·구간 절단(`fbcdec1`)·2D 플로팅 패널(`597f47e`) · 일람표(문·창·벽·방 201행·그룹·소계·필터·정렬·설정 저장·CSV, `ae4572c`~`6868c5e`) · 측정 규칙 단일화 gross−deductions=net 3원 교차검증 maxDiff 0(`99d2d52`)·방법 팩(`8949ce6`) · 겹치는 방은 가장 앞(zf) 방 벽만 생성 — BJ 규칙(`7a1c175`) · fit-check 800mm 통로·가구 겹침·검토 상태(`826dc88`) · 단면·뷰·A3 시트 스튜디오 3D 캡처/수동배치/PDF/표제란(`19d206d`,`fb45b61`) · BOQ 검토 탭·벽 사용자 속성(`677dbd1`) · QA 리포트 스냅샷·diff·MD/CSV(`474c68f`) · 메뉴 전수 자동 감사 하네스(`d03ee41`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>야간 작업 예약(23:01)</strong> — BJ "마지막까지 모두 구현 후 밤새 메뉴 하나하나 눌러 보고 문제 개선, 6시간 이상, 아침에 보고" → 크론 `fcb63fa647dd` "arch-maker 야간 UI 점검 아침 보고" 05:00 1회 예약.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>일일 자동화</strong> — llm-wiki **17,553**(+66, 신규 72·갱신 74·prune 6·커밋 25) · 크론 **610건 전부 completed**(실패 0) · 개인사이트 `c95de2d`(활동 3,202·크론 50) · AI 해외화제 2편: 오전 `r2J4Xcv6nmw`「AI 의사 환자가 우기자 83%가 답을 바꿨다」(124.13s, 12:00 공개 확인), 오후 `UU3q01xLTJQ`「노트북 AI 최신 모델을 11개월 만에 따라잡았다」(156.97s, 21:00 예약, −14.5 LUFS) · 주간 주식 리포트(총자산 4,671,257 −0.10%·bear 53거래일) · 피클 아침검토 2건(《무명》 2부 1,075뷰로 1,000 돌파·3부 공개했으나 태그 9·설명란 링크 0 지적).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>잔여 오류 2건</strong> — Wiki Git Backup 크론이 지정한 SSH 키 `~/.ssh/id_ed25519_meituan` 없음(스크립트가 `id_ed25519` 폴백, 푸시는 정상) · 같은 크론 "Skill(s) not found and skipped: software-development" 경고.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>BJ 대화 세션 1건(전날 이어진 텔레그램 세션, 00:00~23:01, 메시지 3,069·BJ 발화 99건)</strong> — 하루 종일 arch-maker. "go" 연타 기능 추가 리듬.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>18:50 BJ 지적 "왜 조금씩 하고 있나? 할 수 있을 만큼 하면 되는 거 아닌가" → 작은 커밋 단위 보고를 기능 묶음 단위 구현·검증 후 1회 보고로 전환(유료·외부발송·삭제만 승인 게이트).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-27</h3>
+										<p><strong>커밋: arch-maker 50(docs §167~§216) · pickle-bridge 3 · post1 1. auto-trading은 커밋 0(주간 리포트만).</strong></p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-code"></span>
 										<h3>2026-12-26</h3>
 										<p><strong>arch-maker</strong> — 엔진급 기능까지 뚫은 날(00:16~23:59), 커밋 64개 전부 push(`b83f76e` = origin/main, 워킹트리 클린)**. BJ 지시: 새벽 "밤새 해야할 거 순서대로 화면 보면서 정확하게 문제없이 다 구현해둬" → 오전 "단계별 보고하고 묻지말고 끝까지 계속 진행해. 직접 보면서 하고".</p>
@@ -19668,12 +19734,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-21: 11 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-28: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">화</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-29: 12 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-06: 11 activities"></div>
 
@@ -19852,7 +19918,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-20: 14 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-27: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-27: 11 activities"></div>
 
 										</div>
 
@@ -19863,12 +19929,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3397</div>
+										<div class="value">3408</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">227</div>
+										<div class="value">228</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -19887,17 +19953,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1853</span></span>
+									<span class="category-tag">기타<span class="count">1857</span></span>
 
-									<span class="category-tag">연구<span class="count">459</span></span>
+									<span class="category-tag">연구<span class="count">462</span></span>
 
 									<span class="category-tag">자동화<span class="count">360</span></span>
 
-									<span class="category-tag">개발<span class="count">186</span></span>
+									<span class="category-tag">개발<span class="count">189</span></span>
 
 									<span class="category-tag">운영<span class="count">177</span></span>
 
-									<span class="category-tag">설계<span class="count">156</span></span>
+									<span class="category-tag">설계<span class="count">157</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -20255,6 +20321,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-27 06:00 KST -->
+	<!-- Last updated: 2026-12-28 06:00 KST -->
 	</body>
 </html>
