@@ -425,6 +425,84 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>arch-maker</strong> — 커밋 44개 전부 push, HEAD `1d5c2fb`, 워킹트리 클린, docs §220~§262.** BJ(08:48 "arch maker 어디까지 했지") 합류 후 `go`·"다음은" 리듬으로 하루 종일.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>야간 UI 감사 마감(05:06 크론 보고)</strong> — 1,758 시나리오 / 1,732 통과 / 26 실패 = 3경로 반복뿐 → 평면 `맞춤` NaN viewBox(`9a380cc`), 📑 묶음·대안 비교 표 tbody 누락 수정. 감사 프로세스 정상 종료.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>오전 기능(08:54~10:47)</strong> — 시트 단면 절단 위치 개별 조정(`5c6bc83`, §220) · BOQ 검토 항목별 fingerprint(`5642df8`) · 2D 평면 절단선 표시(`fe38fae`)·드래그 편집(`664a031`) · X 교차 관통 3D 형상(`d8ca0da`) + 개구부 있는 벽 지원(`365beca`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>"말로 설계" 신규 구축(11:21~20:31)</strong> — BJ가 유튜브 영상 링크 주며 왼쪽 입력창 개선 참고 제안 → 기획 → 11:54 1차 `textBriefPlan.js` + 해석·미리보기 모달 + 적용/Ctrl+Z(`26456fe`). 이후 2차 2D 미리보기·QA 게이트·스패닝트리(`70d5539`), 평면 품질(`6bfb4b5`), 동선 가중 Kruskal(`78d9fbc`), **트리맵 폐기 → 표준 템플릿 엔진**(`fa88919`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>BJ 지적 2건이 방향 전환</strong> — ① 12:41 "지금 나오는 평면도는 실 건물 도면으로 쓸 수 없다" → 템플릿+제약 검증 엔진. ② 13:06 "대지 형태·건폐율·용적률 반영되나" → `10c0bc1` 대지 한도·대지 형태 기반 외곽, `88b7360` 면적 기준·주소 한도 표시.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>대지·형상 확장</strong> — L자·계단형 돌출 외곽(`78d1be3`), 돌출부 용도 배분(`14c719d`), 사선 외벽·테라스 자동배치(`556ef6f`), 사선 방 정확 폴리곤(`f6d5d5c`), 메인 모서리 챔퍼(`21ec52e`), 사선 방 창호(`0c1b4d4`), L자 대지 수평형 유닛·가로팔 외곽(`2b09285`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>LLM·후속 명령</strong> — LLM은 의도만 추출·결정론 폴백(`a1584a2`), 후속 명령("1층 주차 빼고"·"층고 4.2m"·엘리베이터)(`f02ac41`), 기본 LLM 실사용 수정(`3996972`), 프로그램 전용 유닛(`e47aecc`) + 1층 확장(`e22e3db`) + 욕실 2열 배치(`823b816`), 브리프 히스토리·예상 물량(`172d25f`), 입력 예시 5종(`654030c`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>도면 표기</strong> — 치수 체인·북쪽 화살표·외벽 두께(`a7cf91c`) · 실내 치수·문 폭(`dffca0c`) · 벽 해치·기구 심볼(`13c4bad`,`88f21ea`) · 코어/태그 정리(`694c24f`) · 자동 A3 시트 2장(평면 + 단면·입면)(`9423339`) · A-03 일람표 시트(`a32d3e3`) · 물량 diff CSV·히스토리 고정/삭제/JSON(`e9ae2c9`).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>원당동 실제 E2E 2회</strong> — 1000-14 4층 상가주택: BJ "조잡하다" 지적(21:16) → 원인 진단(외곽·치수 불일치, 층당 창 1개) → `fa374c6`. BJ "주차는 차로에서 들어가는 곳에 가구수만큼"(21:27) → 도로 접한 앞줄만(`585d186`) → BJ "남쪽은 보도다"(21:52) → **OSM 차로·보도 자동 판별 + 대지 도면 도로·보도 표기**(`f52aa3e`). 1000-15 5층 상가주택: BJ "실제 화면 누르며 처음부터 반복"(22:42) → `1d5c2fb` — T자 복도 2밴드·돌출부 요청 실 채움·2열 주차 4/4·가구수/채광 수정. **QA 11/11 ✓ · 3D 2,052메시·59,030삼각형 · IFC 666,214자 · 물량 53종 · 시트 3장 · 회귀 52 passed/0 failed.**</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>일일 자동화</strong> — llm-wiki **17,633**(+80, `61fd366`) · 크론 **620건 전부 completed**(실패 0) · 개인사이트 `280eb18`(활동 3,213·크론 50) · AI 해외화제 2편: 오전 `S2ECirqKEjU`「구글 제미나이 암호 뚫기 금지 못 박았다」(165.37s, 12:00) / 오후 `rRB4O_Z78ec`「앤트로픽 엔지니어 '클로드가 죽여도 된다' 글 결국 삭제」(153.57s, 21:00) · 데일리 주식 분석(코스피 5,139.09 ▼2.05%, 개인 -2.1조·기관 +1.7조, HTML+Drive+Notion+메일) · 통신3사 뉴스(9건) · 세계뉴스 · 주간 보안 리포트(에러 9건·신규 이상 없음) · 피클 아침검토 2건(10만 후보 《무명》 1부 하나·《거짓 맹주》 private).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>auto-trading</strong> — 226490 36주 청산 체결(15:46, -39,240, 4거래일 만에 종료) · 411060 8주 코어 매도 | 총자산 4,626,687(-0.96%, 누적 -7.47%), 실현 -75,680.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>BJ 대화 세션 1건(전날 이어진 텔레그램 세션, 08:48~23:02, BJ 발화 66건)</strong> — arch-maker "말로 설계" 하루 종일. BJ 메시지는 짧은 `go`·"다음은"이 다수, 핵심 지적 5건이 방향을 바꿈(도면 품질·대지 반영·조잡한 3D·주차 위치·보도/차로).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-28</h3>
+										<p><strong>커밋: arch-maker 44 · pickle-bridge 3 · post1 1. k-shorts 커밋 없음(이월 유지).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
 										<h3>2026-12-27</h3>
 										<p><strong>arch-maker</strong> — 커밋 50개 전부 push, HEAD `d03ee41`, 워킹트리 클린, docs §167~§216.** BJ 지시: "도면 3D 스케치업 BIM까지 — 도면 불러오거나 평면도 넣으면 끝까지 나오게" → 개선 순서를 정하고 `go` 연타로 하루 종일 기능 추가.</p>
 									</section>
@@ -19734,7 +19812,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-21: 11 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-28: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-28: 13 activities"></div>
 
 										</div>
 
@@ -19765,12 +19843,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-22: 11 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-29: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">수</div>
-
-											<div class="heatmap-cell level-4" title="2026-09-30: 10 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-07: 11 activities"></div>
 
@@ -19929,12 +20007,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3408</div>
+										<div class="value">3421</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">228</div>
+										<div class="value">229</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -19953,17 +20031,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1857</span></span>
+									<span class="category-tag">기타<span class="count">1864</span></span>
 
-									<span class="category-tag">연구<span class="count">462</span></span>
+									<span class="category-tag">연구<span class="count">463</span></span>
 
-									<span class="category-tag">자동화<span class="count">360</span></span>
+									<span class="category-tag">자동화<span class="count">361</span></span>
 
-									<span class="category-tag">개발<span class="count">189</span></span>
+									<span class="category-tag">개발<span class="count">190</span></span>
 
 									<span class="category-tag">운영<span class="count">177</span></span>
 
-									<span class="category-tag">설계<span class="count">157</span></span>
+									<span class="category-tag">설계<span class="count">160</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -20321,6 +20399,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-28 06:00 KST -->
+	<!-- Last updated: 2026-12-29 06:00 KST -->
 	</body>
 </html>
