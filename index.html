@@ -425,6 +425,84 @@ section h2 {
 
 									<section>
 										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>arch-maker</strong> — 커밋 8개, HEAD `f3f208e`, 워킹트리 클린.** BJ 08:02 "건폐율 60%에는 가능한 맞추게 해야지" → `373061e` 4층에서 건폐율 60.0% 달성(1층 서측 필로티 주차 102.5㎡를 용적률 제외 공간으로) · 용적률 179.5% · QA 11/11 · 회귀 57 passed.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>영상 2건 벤치마크 검토(19:22~19:38)</strong> — ① 랜드북 **플랜리뷰어**(PDF 도면 25항목 법규 심사·근거 제시) ② **아키벤치**(공모지침서→개념 3안→본설계) → `1a92d4d` `docs/벤치마크_도입정리.md`(P0 근거 카드·공모지침서 인제스트, P1 대안 비교·공간그래프·대화형 수정).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>BJ 방향 확정(20:07)</strong> — "그런 건 필요없고. 말로 하면 알아서 설계하고 평면도를 정확하게 그리고 그걸 기반으로 3d 를 제대로 만들기만 하면 돼" → 벤치마크 도입 항목 전부 접음. 기준은 3개(말로 설계·평면 정확·3D 정확)만.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>평면 정확도 수정(`0482b36`, 20:39)</strong> — 2F 2가구 현관 누락 복원(201·202호 요청 실 전부 유지) · 1F 욕실 2개가 상가를 갈라먹던 문제 수정 → 상가 20.9→**42.1㎡**(4.96×8.48) · 필로티 10.5m·89.0㎡ 재계산(주차 4/4) · 3D 필로티 서·남·북 3면 개방 자동 검증 + 차량 4대 추가 · QA 11/11·경고 0·회귀 62 passed.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>기본 평면도 대비 재설계(`1ca59d8`, 20:51)</strong> — BJ "원래 있던 기본 평면도와 비교해서 뭐가 문제인지 검토"(20:40) → 기본 평면(거실 13~28㎡·침실 3.6×3.6·욕실 1.7×2.7)과 수치 비교 → 2F 2가구·3·4F 복도 1줄·띠방 제거·침실/욕실/현관 정상화, 회귀 67 passed.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-bug"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>층간 코어 어긋남 발견·수정(`70cca63`, 21:05)</strong> — BJ "2층은 계단실이 가운데 있고 3·4층은 오른쪽에 있으면"(20:58) → 2가구 층만 중앙 코어, 1가구 층은 동쪽 끝이던 코드가 원인. 전 층 중앙 코어 통일 + `코어 정렬` QA 자동 차단(0.15m).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>BJ "3층 4층 집이 저렇게 생기는 건 말이 안되잖아"(21:07)</strong> — 원인(275.9㎡ 대지+4층+건폐율 60%+필로티 4대+2층 2가구 동시 만족) 진단 → 선택지 3개 제시(①4층·60%·4가구 유지·필로티 L자 재설계 ②4층 유지·2층 1가구 ③3층·3가구), ② 추천.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-file-invoice"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>보편 설계 기준 문서화(`10dbcd0`, 21:32)</strong> — BJ "이걸 억지로 만드는 게 아니라 모든 설계에 반영될 보편성을 가져야 해"(21:30) → `docs/보편설계_기준.md` **G1~G7**(짧은 북측 코어 블록·전 층 수직 정렬(1층 포함)·세대 접근 1문·유닛 연속성·최소 치수·불가능 판정·도면/3D 단일 정본). 기본 평면의 코어는 EV 1.9×2.8 + 계단 4.7×2.8 북측 블록임을 확인.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>기준 실행 검증(`8adda62`→`f3f208e`, 21:37~21:42)</strong> — 2층 2가구(세대 72.6㎡·3침실2욕실)는 면적은 넘지만 외벽 폭 부족(북측 필요 8.1m > 7.36m, 남측 10.5m > 9.76m)으로 기준 미달 → G6 자동 조정 **2층 1가구(143㎡), 총 3가구**. 전 층 계단 x18.57·z2.90 일치(1층 포함) · 회귀 68 passed · E2E IFC 477,363자·물량 48종·3D 1,763메시.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>일일 자동화</strong> — llm-wiki **17,691**(+58, `d3f8a9b`) · 크론 **616건**(completed 615 / failed 1 = 아침 날씨 단기예보 타임아웃) · 개인사이트 `0dd94b7`(활동 3,226·크론 50) · AI 해외화제 2편: 오전 `k_k75gzMpVg`「클로드 데스크톱 숨은 파일이 컴퓨터를 뒤졌다」(172.4s, 12:00) / 오후 `sgomRjBL3k4`「힌턴 2027년 AI 체르노빌 경고 오픈 웨이트 금지」(151.3s, 21:00) · 데일리 주식 분석(코스피 5,238.44 ▲1.93%, 코스닥 761.80 ▲3.27%, 개인 +5,248억) · 기술뉴스 10건 · 피클 아침검토 2건.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>auto-trading</strong> — 411060 8주 코어 리밸런스 매수(15:45, @21,645) · 226490 36주 매도대금 +1,917,100원 예수금 반영 → 보유 0주 | 총자산 4,626,362(-405원, -0.01%), 누적 -7.47% · bear 1일째·목표 노출 0%.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>BJ 대화 세션 1건(전날 이어진 텔레그램 세션, 08:02~21:42, BJ 발화 16건)</strong> — 오전 1건(건폐율 60%) 뒤 19:22~21:42에 집중. 핵심 지적 4건이 방향 전환: 벤치마크 접기 · 기본 평면 대비 검토 · 코어 정렬 · 보편성 기준.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-29</h3>
+										<p><strong>커밋: arch-maker 8 · pickle-bridge 3 · post1 1. k-shorts 커밋 없음(이월 유지).</strong></p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
 										<h3>2026-12-28</h3>
 										<p><strong>arch-maker</strong> — 커밋 44개 전부 push, HEAD `1d5c2fb`, 워킹트리 클린, docs §220~§262.** BJ(08:48 "arch maker 어디까지 했지") 합류 후 `go`·"다음은" 리듬으로 하루 종일.</p>
 									</section>
@@ -19843,7 +19921,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-22: 11 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-29: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-29: 13 activities"></div>
 
 										</div>
 
@@ -19874,12 +19952,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-23: 20 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-30: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">목</div>
-
-											<div class="heatmap-cell level-4" title="2026-10-01: 8 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-08: 12 activities"></div>
 
@@ -20007,12 +20085,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3421</div>
+										<div class="value">3434</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">229</div>
+										<div class="value">230</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -20031,9 +20109,9 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1864</span></span>
+									<span class="category-tag">기타<span class="count">1871</span></span>
 
-									<span class="category-tag">연구<span class="count">463</span></span>
+									<span class="category-tag">연구<span class="count">464</span></span>
 
 									<span class="category-tag">자동화<span class="count">361</span></span>
 
@@ -20041,7 +20119,7 @@ section h2 {
 
 									<span class="category-tag">운영<span class="count">177</span></span>
 
-									<span class="category-tag">설계<span class="count">160</span></span>
+									<span class="category-tag">설계<span class="count">165</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -20165,7 +20243,7 @@ section h2 {
 									<section>
 										<span class="icon solid fa-bell"></span>
 										<h3>매일 아침 날씨 (인천 계양구, 단기+중기)</h3>
-										<p>매일 07:00 KST<br/>Job ID: <code>f4231286604e</code><br/>상태: <span style="color:green">✅ ok</span></p>
+										<p>매일 07:00 KST<br/>Job ID: <code>f4231286604e</code><br/>상태: <span style="color:red">❌ error</span></p>
 									</section>
 
 									<section>
@@ -20399,6 +20477,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-29 06:00 KST -->
+	<!-- Last updated: 2026-12-30 06:00 KST -->
 	</body>
 </html>
