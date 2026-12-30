@@ -424,6 +424,48 @@ section h2 {
 								<div class="features">
 
 									<section>
+										<span class="icon solid fa-paint-brush"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>arch-maker</strong> — 커밋 3개, HEAD `9e4e609`, 워킹트리 클린.** BJ 10:25 "평면도 보니까 사각형 땅이 아닌 경우는 별도로 요청을 해야 하는 건가" → 보편 기준 **G8**(비정형 대지 형상 자동 반영, 요청 불필요) 추가 `946082d`: lotPoly 지적경계 사용 → 건축가능 영역 → 최대 내접 직사각형 + 잔여 가용부를 L자·계단형·사선 돌출부(`buildingPoly`)로 채움 → 평면·3D·면적·IFC·물량이 같은 외곽, 사각형만 쓰면 미사용 대지면적·사유를 가정/경고에 표시(건폐율 목표 모드 예외 없음).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-code"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>G8 1단계 시도 → 롤백(`355b48f`→`9e4e609`, 10:30~10:31)</strong> — 깊이 8.48→7.89m + 돌출부 3.38×3.64로 건폐율 59.9%까지는 확보. 그러나 QA 9/11 — ①1F 동선 단절 2개 ②3F 방3 채광 미달(돌출부 창 미생성) ③비정형 대지 회귀 2건(B 사선 서재·J 상가 사선창) 깨짐 → 억지로 두지 않고 롤백(회귀 68 passed·빌드 ✓). 대신 사각형만 쓸 때 가정에 "비정형 대지 — 직사각형 19.51×8.48m만 사용, 잔여 대지 약 ○㎡ 미사용(대지 형상 돌출부 미반영)"을 명시.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>"기본 도면처럼 나오게 하는 질의" 조사(10:31~10:32)</strong> — 예시 문장 그대로 / 엘리베이터·내부계단 추가 / 치수 직접 지정 3종 실측 → **질의 문장으로는 불가**. 기본 도면(`public/mcp_plan.json`)은 말로 설계 엔진 결과가 아니라 `fit_site.mjs`→`fitFootprint.js` 정본. 차이는 엔진 쪽: ①코어가 EV 1.9×2.8 + 계단 4.8×2.7 **가로 북측 블록** vs 현재 세로 띠 2.4m ②층별 면적(122·164·168·159·86㎡ vs 층당 109㎡, 5층·용적 200% 제한에 눌림) ③2층 2가구 72㎡급은 G5 최소치와 충돌 ④1F 상가 14×4.4 + 증축 7.6×4.6 vs 7.3×7.8.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-flask"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>일일 자동화</strong> — llm-wiki **17,733**(+42, prune 8, 신규 50·갱신 55·스킵 11, `ff5fbb2`; 크론 에러 집계 0건 vs 실제 1건=12-29 날씨 타임아웃, `Status:** script failed` 패턴 누락 블라인드 스폿 재확인) · 크론 **619건 전부 completed**(실패 0) · 개인사이트 `0f37871`(활동 3,239·크론 50) · AI 해외화제 2편: 오전 `PM5p5nhSGfA`「메타 AI 수장 '인간은 멍청하다' 녹음 유출」(145.6s, 12:00, 재생목록 127번째) / 오후 `Bb6x3buI9oY`「플레이스테이션 개인정보 몰래 AI 학습에 쓰였다」(156.6s, 21:00, 128번째, 스크린샷 전용) · 데일리 주식 분석(코스피 **5,177.80** ▼1.16%, 코스닥 **779.11** ▲2.27%, 개인 +11,406억·외국인 -2,461억·기관 -9,194억 / 주식분석 DB 블록 추가·suchl@sk.com 발송) · 세계뉴스(수) · 통신 3사 뉴스 9건 · 피클 아침검토 2건(36회차) · 로또 월간·분기 분석은 [SILENT](보고 없음).</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>auto-trading</strong> — 장후 코어 리밸런스 411060 **3주 @21,350 매수**(13→16주, 평단 26,225→25,311). 15:46 갭 슬리브 226490 **37주(≈1,988,195원) 매수 주문 접수**(주문번호 3951766) → 16:04 잔고 미반영. 총자산 3,622,527원·예수금 3,280,927원·보유 1종목. ⚠ 예수금 10:01 4,344,977 → 14:02 3,344,977(정확히 −1,000,000원, 주문 이력 없음) → **수동 출금 추정, 확인 요청**. bear 1일째·목표 노출 0%.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>BJ 대화 세션 1건(텔레그램, 10:25~10:32, BJ 발화 3건)</strong> — 짧은 오전 세션. "비정형 대지는 자동이어야" → G8 기준화, 실패 시 롤백하고 한계 그대로 보고. 이어진 질의 최적화 요청은 "질의가 아니라 엔진 기본값 문제"로 진단.</p>
+									</section>
+
+									<section>
+										<span class="icon solid fa-check-circle"></span>
+										<h3>2026-12-30</h3>
+										<p><strong>커밋: arch-maker 3 · pickle-bridge 3(36회차) · post1 1. k-shorts 커밋 없음(이월 유지).</strong></p>
+									</section>
+
+									<section>
 										<span class="icon solid fa-check-circle"></span>
 										<h3>2026-12-29</h3>
 										<p><strong>arch-maker</strong> — 커밋 8개, HEAD `f3f208e`, 워킹트리 클린.** BJ 08:02 "건폐율 60%에는 가능한 맞추게 해야지" → `373061e` 4층에서 건폐율 60.0% 달성(1층 서측 필로티 주차 102.5㎡를 용적률 제외 공간으로) · 용적률 179.5% · QA 11/11 · 회귀 57 passed.</p>
@@ -19952,7 +19994,7 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-23: 20 activities"></div>
 
-											<div class="heatmap-cell level-0 today" title="2026-12-30: 0 activities"></div>
+											<div class="heatmap-cell level-4" title="2026-12-30: 7 activities"></div>
 
 										</div>
 
@@ -19983,12 +20025,12 @@ section h2 {
 
 											<div class="heatmap-cell level-4" title="2026-12-24: 19 activities"></div>
 
+											<div class="heatmap-cell level-0 today" title="2026-12-31: 0 activities"></div>
+
 										</div>
 
 										<div class="heatmap-row">
 											<div class="heatmap-row-label">금</div>
-
-											<div class="heatmap-cell level-4" title="2026-10-02: 7 activities"></div>
 
 											<div class="heatmap-cell level-4" title="2026-10-09: 17 activities"></div>
 
@@ -20085,12 +20127,12 @@ section h2 {
 								<div class="stats-grid">
 
 									<div class="stats-card">
-										<div class="value">3434</div>
+										<div class="value">3441</div>
 										<div class="label">총 활동</div>
 									</div>
 
 									<div class="stats-card">
-										<div class="value">230</div>
+										<div class="value">231</div>
 										<div class="label">활동 일수</div>
 									</div>
 
@@ -20109,17 +20151,17 @@ section h2 {
 
 								<div class="category-tags">
 
-									<span class="category-tag">기타<span class="count">1871</span></span>
+									<span class="category-tag">기타<span class="count">1874</span></span>
 
-									<span class="category-tag">연구<span class="count">464</span></span>
+									<span class="category-tag">연구<span class="count">466</span></span>
 
 									<span class="category-tag">자동화<span class="count">361</span></span>
 
-									<span class="category-tag">개발<span class="count">190</span></span>
+									<span class="category-tag">개발<span class="count">191</span></span>
 
 									<span class="category-tag">운영<span class="count">177</span></span>
 
-									<span class="category-tag">설계<span class="count">165</span></span>
+									<span class="category-tag">설계<span class="count">166</span></span>
 
 									<span class="category-tag">협업<span class="count">11</span></span>
 
@@ -20243,7 +20285,7 @@ section h2 {
 									<section>
 										<span class="icon solid fa-bell"></span>
 										<h3>매일 아침 날씨 (인천 계양구, 단기+중기)</h3>
-										<p>매일 07:00 KST<br/>Job ID: <code>f4231286604e</code><br/>상태: <span style="color:red">❌ error</span></p>
+										<p>매일 07:00 KST<br/>Job ID: <code>f4231286604e</code><br/>상태: <span style="color:green">✅ ok</span></p>
 									</section>
 
 									<section>
@@ -20477,6 +20519,6 @@ section h2 {
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	<!-- Last updated: 2026-12-30 06:00 KST -->
+	<!-- Last updated: 2026-12-31 06:00 KST -->
 	</body>
 </html>
